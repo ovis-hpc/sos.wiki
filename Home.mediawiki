@@ -1,0 +1,4 @@
+__NOTOC__
+== Scalable Object Store (SOS) ==
+
+SOS is in pre-release. 
