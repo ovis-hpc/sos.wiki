@@ -2,13 +2,25 @@
 == Getting the Source ==
 TBD
 == Building the Source (and setting ENV variables) ==
+The following will build sos and numsos into the directory /home/XXX/BuildSos
 # If you are in a modules environment, load the module for python-2.7
 # Building sos:
  cd into the top level sos checkout directory
  autogen.sh
  mkdir build
  cd build
- ../configure --prefix=/home/gentile/BuildSosTom --enable-python
+ ../configure --prefix=/home/XXX/BuildSos --enable-python
  make
  make install
+# Building numsos
+ cd into the top level numsos checkout directory
+ autogen.sh
+ mkdir build
+ cd build
+ ../configure --prefix=/home/XXX/BuildSos --with-sos=/home/XXX/BuildSos
+ make
+ make install
+# Setting your environment variables
+ export PATH=/home/XXX/BuildSos/bin:$PATH
+ export PYTHONPATH=/home/XXX/BuildSos/lib/python2.7/site-packages:$PYTHONPATH
 == Importing a CSV file and using the command line tools ==
