@@ -2,5 +2,13 @@
 == Getting the Source ==
 TBD
 == Building the Source (and setting ENV variables) ==
-
+# If you are in a modules environment, load the module for python-2.7
+# Building sos:
+ cd into the top level sos checkout directory
+ autogen.sh
+ mkdir build
+ cd build
+ ../configure --prefix=/home/gentile/BuildSosTom --enable-python
+ make
+ make install
 == Importing a CSV file and using the command line tools ==
