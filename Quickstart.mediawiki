@@ -1,4 +1,6 @@
 == Prerequisites ==
 == Getting the Source ==
-== Building the Source ==
+TBD
+== Building the Source (and setting ENV variables) ==
+
 == Importing a CSV file and using the command line tools ==
