@@ -1,5 +1,5 @@
 The _DataSource_ class is used to access various storage backends.
-The _DataSet_ class encapsulates data returned by the DataSource. A DataSet instance is a collection of _Series_. The DataSet interface enables functional computations on the Series and also enables accessing a Series directly as a numpy ndarray.
+The _DataSet_ class encapsulates data returned by the DataSource. A DataSet instance is a collection of _Series_. The DataSet interface enables functional computations on the various Series and also enables accessing a Series directly as a numpy ndarray.
 
 This is illustrated below, using the build, environment variables, and CSV data load as described in the [[SOS QuickStart|SOS-Quickstart]]:
 
