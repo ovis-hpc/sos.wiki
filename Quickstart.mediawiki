@@ -90,11 +90,14 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 
 === Importing CSV into SOS ===
 
-Create a container if you don't already have one:
+1. Create a container if you don't already have one:
  sos-db --path /dir/my-container --create
 
-Create the schema in the container:
+2. Create the schema in the container:
  sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
+
+3. Query the schema to see what's in it:
+ sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
  meminfo_E5-2698
  Id   Type             Indexed      Name                            
  ---- ---------------- ------------ --------------------------------
@@ -111,8 +114,6 @@ Create the schema in the container:
   48 JOIN             True         job_comp_time [job_id+component_id+timestamp]
   49 JOIN             True         job_time_comp [job_id+timestamp+component_id]
 
-Query the schema to see what's in it:
- sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
 
 Import the CSV data into the container:
  sos-import-csv --path /dir/my-container --schema meminfo_E5-2698 --map meminfo_E5-2698.map.json --csv meminfo_E5-2698.1000
