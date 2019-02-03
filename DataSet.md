@@ -1,0 +1,71 @@
+The _DataSource_ class is used to access various storage backends.
+The _DataSet_ class encapsulates data returned by the DataSource. A DataSet instance is a collection of _Series_. The DataSet interface enables functional computations on the Series and also enables accessing a Series directly as a numpy ndarray.
+
+This is illustrated below, using the build, environment variables, and CSV data load as described in the [[SOS QuickStart|SOS-Quickstart]]:
+
+
+    In [1]: from sosdb import Sos
+
+    In [2]: from numsos.DataSource import SosDataSource
+
+    In [3]: src = SosDataSource()
+
+    In [4]: src.config(path='/dir/my-container')
+
+    In [5]: src.show_schemas()
+    Name            Id           Attr Count
+    --------------- ------------ ------------
+    meminfo_E5-2698          129           50
+
+    In [6]: src.show_schema('meminfo_E5-2698')
+    Name                             Id       Type         Indexed  Info
+    -------------------------------- -------- ------------ -------- --------------------------------
+    timestamp                               0 TIMESTAMP    True     
+    component_id                            1 UINT64       True     
+    job_id                                  2 UINT64       True     
+    app_id                                  3 UINT64       False    
+    ...
+    DirectMap1G                            46 UINT64       False    
+    comp_time                              47 JOIN         True     component_id, timestamp
+    job_comp_time                          48 JOIN         True     job_id, component_id, timestamp
+    job_time_comp                          49 JOIN         True     job_id, timestamp, component_id
+
+    In [7]: src.select(['timestamp','component_id','Active'], from_ = ['meminfo_E5-2698'], where =   [['component_id', Sos.COND_GE, 175]], order_by = 'comp_time
+   ...: ')
+
+    In [8]: src.show()
+    meminfo_E5-2698                                 
+    timestamp       component_id    Active          
+    --------------- --------------- --------------- 
+    (1518803953, 2825)             175          216756 
+    (1518803954, 2779)             175          216756 
+    (1518803955, 3613)             175          216756 
+    (1518803956, 3451)             175          216756 
+    ...
+    (1518803962, 2661)             179          209712 
+    --------------- --------------- --------------- 
+    50 record(s)
+
+    In [9]: dst = src.get_results()
+
+    In [11]: len(dst)
+    Out[11]: 50
+
+    In [13]: dst.get_series_size()
+    Out[13]: 50
+
+    # This next call returns another DataSet with the Series, which allows it to be composed in functions with other DataSets
+
+    In [15]: dst['timestamp']
+    Out[15]: <sosdb.DataSet.DataSet at 0x7f669c1ee510>
+
+    # This next call returns the Series, with _zero-copy_, as a numpy ndarray, which allows it to be used directly in numpy calls
+    In [16]: dst.array('timestamp')
+    Out[16]: 
+    array(['2018-02-16T17:59:13.002825', '2018-02-16T17:59:14.002779',
+       '2018-02-16T17:59:15.003613', '2018-02-16T17:59:16.003451',
+       '2018-02-16T17:59:17.003245', '2018-02-16T17:59:18.003056',
+       '2018-02-16T17:59:19.001219', '2018-02-16T17:59:20.002106',
+       ...
+       '2018-02-16T17:59:21.002805', '2018-02-16T17:59:22.002661'], dtype='datetime64[us]')
+
