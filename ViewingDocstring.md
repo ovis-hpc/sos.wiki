@@ -57,7 +57,47 @@ For example, DataSource.py contains the following:
     ...
 
 
-This documentation can be displayed within ipython. Given a DataSet instance called 'src', some useful options:
+Such documentation can be displayed within ipython. Given a DataSet instance called 'src', some useful options:
+
+
+Displaying documentation for a module:
+
+
+    In [52]: help(Sos)
+    Help on module sosdb.Sos in sosdb:
+    
+    NAME
+        sosdb.Sos
+
+    FILE
+        /home/XXX/BuildSos/lib/python2.7/site-packages/sosdb/Sos.so
+
+    CLASSES
+        __builtin__.object
+            python.Sos.AttrJoinIter
+            python.Sos.ColSpec
+            python.Sos.Filter
+            ...
+            python.Sos.SosObject
+                python.Sos.Attr
+               ...
+               python.Sos.Schema
+               ...
+
+        exceptions.NameError(exceptions.StandardError)
+            python.Sos.ObjAttrError
+    
+        class Attr(SosObject)
+         |  Method resolution order:
+         |      Attr
+         |      SosObject
+         |      __builtin__.object
+         |  
+         |  Methods defined here:
+         |  
+         |  __eq__(...)
+         |      x.__eq__(y) <==> x==y
+         |  
 
 
 Determining available functions:
