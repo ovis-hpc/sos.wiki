@@ -166,7 +166,7 @@ b. OR using sos-cmd:
         indexed       : 1
         offset        : 384
 
-Note that there is no data yet in the container:
+Note that there is no data yet in the container (using sos_cmd):
  > sos_cmd -C /dir/my-container -q -S meminfo_E5-2698 -X comp_time
  timestamp                        component_id       job_id             ...      comp_time                        job_comp_time                    job_time_comp                    
  -------------------------------- ------------------  ... -------------------------------- 
