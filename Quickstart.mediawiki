@@ -185,7 +185,7 @@ It will take less than a second for 1000 lines, but you can see progress during 
 
 ==== Querying data in a container ====
 6. Query for the data in a container:
- The following uses comp_time as an index, which will determine the output order
+ a. Query all the data, using comp_time as an index, which will determine the output order
  > sos_cmd -C /dir/my-container -q -S meminfo_E5-2698 -X comp_time
  timestamp                        component_id       job_id            ...   DirectMap1G        comp_time                        job_comp_time                    job_time_comp                    
  -------------------------------- ------------------ ------------------ ... -------------------------------- 
@@ -196,3 +196,19 @@ It will take less than a second for 1000 lines, but you can see progress during 
                1518803962.002661                179                  0                  0    ...       1957888          134217728  05:00:B3:00:00:00:00:00:00:00:0  05:00:00:00:00:00:00:00:00:00:0  05:00:00:00:00:00:00:00:00:00:0 
  -------------------------------- ------------------ ... -------------------------------- 
  Records 1000/1000.
+
+b. Query only for certain variables, also using an index:
+ > sos_cmd -C /dir/my-container -q -S meminfo_E5-2698 -X comp_time -f table -V timestamp -V component_id -V Active
+ timestamp                        component_id       Active             
+ -------------------------------- ------------------ ------------------ 
+               1518803953.003055                 12              82672 
+               1518803954.002904                 12              82672 
+               1518803955.002760                 12              82672 
+ ...
+               1518803960.001899                179             209712 
+               1518803961.002805                179             209712 
+               1518803962.002661                179             209712 
+ -------------------------------- ------------------ ------------------ 
+ Records 1000/1000.
+
+c.       
