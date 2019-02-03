@@ -31,7 +31,7 @@ This is illustrated below, using the build, environment variables, and CSV data 
     job_time_comp                          49 JOIN         True     job_id, timestamp, component_id
 
     In [7]: src.select(['timestamp','component_id','Active'], from_ = ['meminfo_E5-2698'], where =   [['component_id', Sos.COND_GE, 175]], order_by = 'comp_time
-   ...: ')
+     ...: ')
 
     In [8]: src.show()
     meminfo_E5-2698                                 
