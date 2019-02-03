@@ -4,3 +4,5 @@
 * [[Help]]
 ### Basic ###
 * [[QuickStart|Quickstart]]
+#### Building ####
+* [[Building|Building]]
