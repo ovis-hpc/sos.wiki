@@ -42,3 +42,26 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 | sos-import-csv --csv
 | 1000 lines of CSV data
 |}
+
+Create a container if you don't already have one:
+
+# sos-db --path /dir/my-container --create
+
+Create the schema in the container:
+
+# sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
+
+Query the schema to see what's in it:
+
+# sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
+
+Import the CSV data into the container:
+
+# sos-import-csv --path /dir/my-container --schema meminfo_E5-2698 --map meminfo_E5-2698.map.json --csv memi
+nfo_E5-2698.1000
+
+You can monitor the progress from another window like this:
+
+# sos-monitor --path /dir/my-container --schema meminfo_E5-2698
+
+It will take less than a second for 1000 lines, but you can see progress during larger file loads.
