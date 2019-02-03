@@ -120,7 +120,7 @@ You can also use python functions on the numpy array:
 
 
 
-DataSets also support multivariate functions of Series in the DataSet:
+DataSets also support multivariate and statistical functions of Series in the DataSet:
 
     # Use the call that returns a DataSet with multiple Series
     In [40]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], where =    [['component_id', Sos.COND_GE, 175]], order_by 
@@ -158,3 +158,7 @@ DataSets also support multivariate functions of Series in the DataSet:
 
     In [55]: dst.series
     Out[55]: ['timestamp', 'component_id', 'Active', 'MemTotal', '(Active/MemTotal)']
+
+    # Some statistical functions are also defined:
+    In [56]: foo.array('(Active/MemTotal)').max()
+    Out[56]: 0.0051763412917759863
