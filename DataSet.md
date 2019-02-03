@@ -69,3 +69,31 @@ This is illustrated below, using the build, environment variables, and CSV data 
        ...
        '2018-02-16T17:59:21.002805', '2018-02-16T17:59:22.002661'], dtype='datetime64[us]')
 
+
+
+Using functions on a DataSet:
+
+    # Use the call that returns the data Series as a numpy ndarray to see the current values
+    In [17]: dst.array('component_id')
+    Out[17]: 
+    array([ 175.,  175.,  175.,  175.,  175.,  175.,  175.,  175.,  175.,
+        175.,  176.,  ...  178.,
+        178.,  178.,  178.,  178.,  179.,  179.,  179.,  179.,  179.,
+        179.,  179.,  179.,  179.,  179.])
+
+    # Use the call that returns the data Series as a DataSet with a Series and operate on it with a function
+    In [19]: dst['component_id']
+    Out[19]: <sosdb.DataSet.DataSet at 0x7f669c17ae10>
+
+    In [20]: dst['component_id']+=1
+
+    # Use the call that returns the data Series as an ndarray to see the updated values:
+    In [21]: dst.array('component_id')
+    Out[21]: 
+    array([ 176.,  176.,  176.,  176.,  176.,  176.,  176.,  176.,  176.,
+        176.,  177.,  177.,  177.,  177.,  177.,  177.,  177.,  177.,
+        177.,  177.,  178.,  178.,  178.,  178.,  178.,  178.,  178.,
+        178.,  178.,  178.,  179.,  179.,  179.,  179.,  179.,  179.,
+        179.,  179.,  179.,  179.,  180.,  180.,  180.,  180.,  180.,
+        180.,  180.,  180.,  180.,  180.])
+
