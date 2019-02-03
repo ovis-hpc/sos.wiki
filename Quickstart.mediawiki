@@ -3,6 +3,7 @@
 TBD
 == Building the Source (and setting ENV variables) ==
 The following will build sos and numsos into the directory /home/XXX/BuildSos
+
 1. If you are in a modules environment, load the module for python-2.7
 2. Building sos:
  cd into the top level sos checkout directory
