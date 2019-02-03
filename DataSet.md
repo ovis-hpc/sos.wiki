@@ -98,7 +98,7 @@ Using functions on a DataSet:
         180.,  180.,  180.,  180.,  180.])
 
 
-Using functions on the numpy array:
+You can also use python functions on the numpy array:
 
 
     # Use the call that returns the data Series as a numpy array and operate on it with a function
