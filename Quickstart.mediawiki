@@ -95,6 +95,21 @@ Create a container if you don't already have one:
 
 Create the schema in the container:
  sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
+ meminfo_E5-2698
+Id   Type             Indexed      Name                            
+---- ---------------- ------------ --------------------------------
+   0 TIMESTAMP        True         timestamp
+   1 UINT64           True         component_id
+   2 UINT64           True         job_id
+   3 UINT64                        app_id
+   4 UINT64                        MemTotal
+   5 UINT64                        MemFree
+  ...
+  45 UINT64                        DirectMap2M
+  46 UINT64                        DirectMap1G
+  47 JOIN             True         comp_time [component_id+timestamp]
+  48 JOIN             True         job_comp_time [job_id+component_id+timestamp]
+  49 JOIN             True         job_time_comp [job_id+timestamp+component_id]
 
 Query the schema to see what's in it:
  sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
