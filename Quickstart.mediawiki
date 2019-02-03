@@ -96,8 +96,8 @@ Create a container if you don't already have one:
 Create the schema in the container:
  sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
  meminfo_E5-2698
-Id   Type             Indexed      Name                            
----- ---------------- ------------ --------------------------------
+ Id   Type             Indexed      Name                            
+ ---- ---------------- ------------ --------------------------------
    0 TIMESTAMP        True         timestamp
    1 UINT64           True         component_id
    2 UINT64           True         job_id
