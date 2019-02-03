@@ -96,7 +96,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 2. Create the schema in the container:
  sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
 
-3. Query the schema to see what's in it:
+3. Query the schema to see what's in it: <br>
 a. Using sos-schema:
  sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
  meminfo_E5-2698
