@@ -64,6 +64,7 @@ File Examples:
  ]
  }
  #
+ #
  > more meminfo_E5-2698.map.json
  [
     { "action" : "assign", "args" : [ "timestamp", 0 ] },
@@ -76,6 +77,7 @@ File Examples:
     { "action" : "assign", "args" : [ "DirectMap2M", -1 ] },
     { "action" : "assign", "args" : [ "DirectMap1G", -1 ] }
  ]
+ #
  #
  >  more meminfo_E5-2698.1000
  1518803953.003055,3055,nid00012,12,5078835....1957888,134217728
