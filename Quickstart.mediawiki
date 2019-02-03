@@ -63,6 +63,19 @@ Examples:
       "index" : {} }
  ]
  }
+ > more meminfo_E5-2698.map.json
+ [
+    { "action" : "assign", "args" : [ "timestamp", 0 ] },
+    { "action" : "assign", "args" : [ "component_id", 3 ] },
+    { "action" : "assign", "args" : [ "job_id", 4 ] },
+    { "action" : "assign", "args" : [ "app_id", 5 ] },
+    { "action" : "assign", "args" : [ "MemTotal", -1 ] },
+    { "action" : "assign", "args" : [ "MemFree", -1 ] },
+    ...
+    { "action" : "assign", "args" : [ "DirectMap2M", -1 ] },
+    { "action" : "assign", "args" : [ "DirectMap1G", -1 ] }
+ ]
+
 
 
 Create a container if you don't already have one:
