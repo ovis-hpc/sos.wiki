@@ -118,3 +118,38 @@ Using functions on the numpy array:
         352.,  354.,  ... 358.,  360.,  360.,  360.,  360.,  360.,
         360.,  360.,  360.,  360.,  360.])
 
+
+
+DataSets also support multivariate functions of Series in the DataSet:
+
+    # Use the call that returns a DataSet with multiple Series
+    In [40]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], where =    [['component_id', Sos.COND_GE, 175]], order_by 
+    ...: = 'comp_time')
+
+    In [43]: dst.series
+    Out[43]: ['timestamp', 'component_id', 'Active', 'MemTotal']
+
+    In [45]: dst['Active']
+    Out[45]: <sosdb.DataSet.DataSet at 0x7f669c159650>
+
+    # Operate on the Series in the DataSet with a multivariate function. The output is a DataSet, with a Series whose name reflects the function performed.
+    In [49]: foo = dst['Active']/dst['MemTotal']
+
+    In [50]: foo
+    Out[50]: <sosdb.DataSet.DataSet at 0x7f669c1a80d0>
+
+    In [51]: foo.series
+    Out[51]: ['(Active/MemTotal)']
+
+    # Use the call that returns the Series as a numpy array to see the values:
+    In [52]: ratio = foo.array('(Active/MemTotal)')
+
+    In [53]: ratio
+    Out[53]: 
+    array([ 0.00164334,  0.00164334,  0.00164334,  0.00164334,  0.00164334,
+        0.00164334,  0.00164334,  0.00164334,  0.00164334,  0.00164334,
+        0.00163813,  ...  0.00517634,
+        0.00158994,  0.00158994,  0.00158994,  0.00158994,  0.00158994,
+        0.00158994,  0.00158994,  0.00158994,  0.00158994,  0.00158994])
+
+
