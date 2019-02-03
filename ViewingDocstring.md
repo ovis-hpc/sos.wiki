@@ -100,6 +100,35 @@ Displaying documentation for a module:
          |  
 
 
+
+Displaying documentation for a class within a module:
+
+
+    In [65]: help(SosDataSource)
+    Help on class SosDataSource in module numsos.DataSource:
+
+    class SosDataSource(DataSource)
+     |  Implements a SOS DB analysis Transform data source.
+     |  
+     |  Method resolution order:
+     |      SosDataSource
+     |      DataSource
+     |      __builtin__.object
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self)
+     |  
+     |  col_by_name(self, name)
+     |  
+     |  config(self, **kwargs)
+     |      Configure the SOS data source
+     |      
+     |      Keyword Arguments:
+     |      path      - The path to the Sos container
+     |      cont      - A Sos.Container handle
+
+
 Determining available functions:
 
 
