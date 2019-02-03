@@ -94,7 +94,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 1. Create a container if you don't already have one:
  > sos-db --path /dir/my-container --create
 
-==== Adding a schema in a container ====
+==== Adding a schema to a container ====
 2. Create the schema in the container:
  > sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
 
