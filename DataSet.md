@@ -152,4 +152,9 @@ DataSets also support multivariate functions of Series in the DataSet:
         0.00158994,  0.00158994,  0.00158994,  0.00158994,  0.00158994,
         0.00158994,  0.00158994,  0.00158994,  0.00158994,  0.00158994])
 
+    # The new DataSet Series can be appended to the original DataSet
+    In [54]: dst.append_series(foo)
+    Out[54]: <sosdb.DataSet.DataSet at 0x7f669c194f90>
 
+    In [55]: dst.series
+    Out[55]: ['timestamp', 'component_id', 'Active', 'MemTotal', '(Active/MemTotal)']
