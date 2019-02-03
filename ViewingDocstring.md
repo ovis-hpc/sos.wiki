@@ -173,7 +173,7 @@ Question mark queries display forms of docstring or help as well:
     Docstring:     
     Implements a SOS DB analysis Transform data source.
         
-    File:           /XXX/BuildSos/lib/python2.7/site-packages/numsos/DataSource.py
+    File:           /home/XXX/BuildSos/lib/python2.7/site-packages/numsos/DataSource.py
     Type:           type
 
 
