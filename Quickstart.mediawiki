@@ -29,7 +29,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
  export PYTHONPATH=/home/XXX/BuildSos/lib/python2.7/site-packages:$PYTHONPATH
 == Importing a CSV file and using the command line tools ==
 
-=== CSV and Format Files ===
+=== CSV and Formatting Files ===
 {| 
 | File 
 | Use With
@@ -48,7 +48,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 | 1000 lines of CSV data
 |}
 
-=== File Examples ===
+==== File Examples ====
  > more meminfo_E5-2698.schema.json
  { "name" : "meminfo_E5-2698", "attrs" : [
     { "name" : "timestamp", "type" : "timestamp", "index" : {} },
