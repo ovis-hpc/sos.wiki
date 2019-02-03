@@ -72,7 +72,7 @@ Determining available functions:
     ...  
 
 
-Viewing docstring for a function:
+Viewing docstring for a function (1):
 
 
     In [48]: help(src.show)
@@ -95,3 +95,29 @@ Viewing docstring for a function:
              sys.stdout.
     
     reset -- Restart the query at 1st matching row.
+
+
+Viewing docstring for a function (2):
+
+
+    In [50]: src.show?
+    Signature: src.show(limit=None, file=<open file '<stdout>', mode 'w' at 0x7fb914fe8150>, reset=True)
+    Docstring:
+    Output the data specified by the select() method
+
+    The data is output to the sys.stdout or can be overridden with
+    the 'file' keyword parameter. This is a utility function that
+    makes it easy for developers to test their select() arguments
+    and visually inspec the data returned.
+    
+    Keyword Parameters:
+    
+    limit -- Specifies the maximum number of rows to print. The
+         default is DataSource.DEFAULT_LIMIT.
+
+    file  -- A Python FILE object to output data to. Default is
+         sys.stdout.
+
+    reset -- Restart the query at 1st matching row.
+    File:      /home/XXX/BuildSos/lib/python2.7/site-packages/numsos/DataSource.py
+    Type:      instancemethod
