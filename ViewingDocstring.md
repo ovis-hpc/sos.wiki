@@ -76,3 +76,22 @@ Viewing docstring for a function:
 
 
     In [48]: help(src.show)
+    Help on method show in module numsos.DataSource:
+
+    show(self, limit=None, file=<open file '<stdout>', mode 'w'>, reset=True) method of numsos.DataSource.SosDataSource instance  
+    Output the data specified by the select() method
+    
+    The data is output to the sys.stdout or can be overridden with
+    the 'file' keyword parameter. This is a utility function that
+    makes it easy for developers to test their select() arguments
+    and visually inspec the data returned.
+    
+    Keyword Parameters:
+    
+    limit -- Specifies the maximum number of rows to print. The
+             default is DataSource.DEFAULT_LIMIT.
+    
+    file  -- A Python FILE object to output data to. Default is
+             sys.stdout.
+    
+    reset -- Restart the query at 1st matching row.
