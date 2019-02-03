@@ -48,20 +48,20 @@ This is illustrated below, using the build, environment variables, and CSV data 
 
     In [9]: dst = src.get_results()
 
-    In [11]: len(dst)
-    Out[11]: 50
+    In [10]: len(dst)
+    Out[10]: 50
 
-    In [13]: dst.get_series_size()
-    Out[13]: 50
+    In [11]: dst.get_series_size()
+    Out[11]: 50
 
     # This next call returns another DataSet with the Series, which allows it to be composed in functions with other DataSets
 
-    In [15]: dst['timestamp']
-    Out[15]: <sosdb.DataSet.DataSet at 0x7f669c1ee510>
+    In [12]: dst['timestamp']
+    Out[12]: <sosdb.DataSet.DataSet at 0x7f669c1ee510>
 
     # This next call returns the Series, with _zero-copy_, as a numpy ndarray, which allows it to be used directly in numpy calls
-    In [16]: dst.array('timestamp')
-    Out[16]: 
+    In [13]: dst.array('timestamp')
+    Out[13]: 
     array(['2018-02-16T17:59:13.002825', '2018-02-16T17:59:14.002779',
        '2018-02-16T17:59:15.003613', '2018-02-16T17:59:16.003451',
        '2018-02-16T17:59:17.003245', '2018-02-16T17:59:18.003056',
