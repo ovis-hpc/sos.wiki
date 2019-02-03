@@ -57,12 +57,12 @@ For example, DataSource.py contains the following:
     ...
 
 
-This documentation can be displayed within ipython. Some useful options:
+This documentation can be displayed within ipython. Given a DataSet instance called 'src', some useful options:
+
 
 Determining available functions:
 
 
-    Given a DataSet instance called 'src'
     In [45]: %psearch src.s*
     src.schema
     src.select
@@ -70,3 +70,9 @@ Determining available functions:
     src.set_window
     src.show
     ...  
+
+
+Viewing docstring for a function:
+
+
+    In [48]: help(src.show)
