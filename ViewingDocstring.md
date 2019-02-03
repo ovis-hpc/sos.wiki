@@ -2,6 +2,7 @@ SOS and numSOS python classes have docstring documentation.
 
 For example, DataSource.py contains the following:
 
+ #
  class DataSource(object):
 
     DEF_LIMIT     = 4096
