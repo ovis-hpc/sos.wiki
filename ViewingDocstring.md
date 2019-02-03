@@ -61,11 +61,15 @@ This documentation can be displayed within ipython. Some useful options:
 
 * Determining available functions:
    
-    Given a DataSet instance called 'src'
-    In [45]: %psearch src.s*
-    src.schema
-    src.select
-    src.set_col_width
-    src.set_window
-    src.show
-    ...  
+    foo
+
+
+ Given a DataSet instance called 'src'
+     
+     In [45]: %psearch src.s*
+     src.schema
+     src.select
+     src.set_col_width
+     src.set_window
+     src.show
+     ...  
