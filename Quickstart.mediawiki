@@ -197,7 +197,7 @@ It will take less than a second for 1000 lines, but you can see progress during 
  -------------------------------- ------------------ ... -------------------------------- 
  Records 1000/1000.
 
-b. Query only for certain variables, also using an index:
+b. Query only for certain variables (also using an index):
  > sos_cmd -C /dir/my-container -q -S meminfo_E5-2698 -X comp_time -f table -V timestamp -V component_id -V Active
  timestamp                        component_id       Active             
  -------------------------------- ------------------ ------------------ 
@@ -211,4 +211,21 @@ b. Query only for certain variables, also using an index:
  -------------------------------- ------------------ ------------------ 
  Records 1000/1000.
 
-c.       
+c. Querying with a filter:
+ > sos_cmd -C /home/gentile/Source/numsos/csvimport/test -q -S meminfo_E5-2698 -X comp_time -f table -V timestamp -V component_id -V Active -F "timestamp:gt:1518803957" -X comp_time
+timestamp                        component_id       Active             
+ -------------------------------- ------------------ ------------------ 
+               1518803957.003462                 12              82672 
+               1518803958.003315                 12              82672 
+               1518803959.001410                 12              82672 
+               1518803960.002299                 12              82672 
+               1518803961.002159                 12              82672 
+   ...
+               1518803957.003083                179             209712 
+               1518803958.002909                179             209712 
+               1518803959.001032                179             209712 
+               1518803960.001899                179             209712 
+               1518803961.002805                179             209712 
+               1518803962.002661                179             209712 
+ -------------------------------- ------------------ ------------------ 
+ Records 600/600.
