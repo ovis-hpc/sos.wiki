@@ -43,6 +43,28 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 | 1000 lines of CSV data
 |}
 
+Examples:
+ > more meminfo_E5-2698.schema.json
+ { "name" : "meminfo_E5-2698", "attrs" : [
+    { "name" : "timestamp", "type" : "timestamp", "index" : {} },
+    { "name" : "component_id", "type" : "uint64", "index" : {} },
+    { "name" : "job_id", "type" : "uint64", "index" : {} },
+    { "name" : "app_id", "type" : "uint64" },
+    { "name" : "MemTotal", "type" : "uint64" },
+    { "name" : "MemFree", "type" : "uint64" },
+    ...
+    { "name" : "DirectMap2M", "type" : "uint64" },
+    { "name" : "DirectMap1G", "type" : "uint64" },
+    { "name" : "comp_time", "type" : "join", "join_attrs" : [ "component_id", "timestamp" ],
+      "index" : {} },
+    { "name" : "job_comp_time", "type" : "join", "join_attrs" : [ "job_id", "component_id", "timestamp" ],
+      "index" : {} },
+    { "name" : "job_time_comp", "type" : "join", "join_attrs" : [ "job_id", "timestamp", "component_id" ],
+      "index" : {} }
+ ]
+ }
+
+
 Create a container if you don't already have one:
  sos-db --path /dir/my-container --create
 
