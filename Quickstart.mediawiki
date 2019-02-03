@@ -118,7 +118,7 @@ a. Using sos-schema:
   48 JOIN             True         job_comp_time [job_id+component_id+timestamp]
   49 JOIN             True         job_time_comp [job_id+timestamp+component_id]
 b. OR using sos-cmd:
- > sos_cmd -C /home/gentile/Source/numsos/csvimport/test -l
+ > sos_cmd -C /dir/my-container -l
  schema :
     name      : meminfo_E5-2698
     schema_sz : 4904
@@ -166,6 +166,12 @@ b. OR using sos-cmd:
         indexed       : 1
         offset        : 384
 
+Note that there is no data yet in the container:
+ > sos_cmd -C /dir/my-container -q -S meminfo_E5-2698 -X comp_time
+ timestamp                        component_id       job_id             ...      comp_time                        job_comp_time                    job_time_comp                    
+ -------------------------------- ------------------  ... -------------------------------- 
+ Records 0/0.
+
 ==== Importing CSV data into a container ====
 4. Import the CSV data into the container:
  > sos-import-csv --path /dir/my-container --schema meminfo_E5-2698 --map meminfo_E5-2698.map.json --csv meminfo_E5-2698.1000
@@ -174,3 +180,5 @@ b. OR using sos-cmd:
  > sos-monitor --path /dir/my-container --schema meminfo_E5-2698
 
 It will take less than a second for 1000 lines, but you can see progress during larger file loads.
+
+==== Querying data in a container ====
