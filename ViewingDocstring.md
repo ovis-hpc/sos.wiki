@@ -141,7 +141,7 @@ Determining available functions:
     ...  
 
 
-Viewing docstring for a function (1):
+Viewing docstring for a function:
 
 
     In [48]: help(src.show)
@@ -166,7 +166,15 @@ Viewing docstring for a function (1):
     reset -- Restart the query at 1st matching row.
 
 
-Viewing docstring for a function (2):
+Question mark queries display forms of docstring or help as well:
+
+    In [66]: SosDataSource?
+    Init signature: SosDataSource(self)
+    Docstring:     
+    Implements a SOS DB analysis Transform data source.
+        
+    File:           /XXX/BuildSos/lib/python2.7/site-packages/numsos/DataSource.py
+    Type:           type
 
 
     In [50]: src.show?
