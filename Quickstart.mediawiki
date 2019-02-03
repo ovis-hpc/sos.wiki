@@ -184,3 +184,15 @@ Note that there is no data yet in the container (using sos_cmd):
 It will take less than a second for 1000 lines, but you can see progress during larger file loads.
 
 ==== Querying data in a container ====
+6. Query for the data in a container:
+ The following uses comp_time as an index, which will determine the output order
+ > sos_cmd -C /dir/my-container -q -S meminfo_E5-2698 -X comp_time
+ timestamp                        component_id       job_id            ...   DirectMap1G        comp_time                        job_comp_time                    job_time_comp                    
+-------------------------------- ------------------ ------------------ ... -------------------------------- 
+               1518803953.003055                 12            5078835    ... 1957888          134217728  05:00:0C:00:00:00:00:00:00:00:0  05:00:33:7F:4D:00:00:00:00:00:0  05:00:33:7F:4D:00:00:00:00:00:0 
+               1518803954.002904                 12            5078835    ... 1957888          134217728  05:00:0C:00:00:00:00:00:00:00:0  05:00:33:7F:4D:00:00:00:00:00:0  05:00:33:7F:4D:00:00:00:00:00:0 
+...
+               1518803961.002805                179                  0                  0   ...        1957888          134217728  05:00:B3:00:00:00:00:00:00:00:0  05:00:00:00:00:00:00:00:00:00:0  05:00:00:00:00:00:00:00:00:00:0 
+               1518803962.002661                179                  0                  0    ...       1957888          134217728  05:00:B3:00:00:00:00:00:00:00:0  05:00:00:00:00:00:00:00:00:00:0  05:00:00:00:00:00:00:00:00:00:0 
+-------------------------------- ------------------ ... -------------------------------- 
+Records 1000/1000.
