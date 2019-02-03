@@ -244,4 +244,4 @@ d. Querying with multiple filters:
  Records 6/6.
 
 
-For more complex queries, including group_by and order_by options, use the python interface.
+<!-- For more complex queries, including group_by and order_by options, use the python interface. -->
