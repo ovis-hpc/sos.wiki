@@ -6,4 +6,4 @@
 * [[SOS QuickStart|SOS-Quickstart]]
 * [[Building|Building]]
 ### Reference Docs ###
-* [numSOS overview](files/numsos.10-24-2018.pdf "numSOS overview PDF")
+* [numSOS overview](files/numsos.10-24-2018.pdf "numSOS overview PDF") - python queries to numSOS data objects
