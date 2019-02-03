@@ -213,7 +213,7 @@ b. Query only for certain variables (also using an index):
 
 c. Querying with a filter:
  > sos_cmd -C /home/gentile/Source/numsos/csvimport/test -q -S meminfo_E5-2698 -X comp_time -f table -V timestamp -V component_id -V Active -F "timestamp:gt:1518803957" -X comp_time
-timestamp                        component_id       Active             
+ timestamp                        component_id       Active             
  -------------------------------- ------------------ ------------------ 
                1518803957.003462                 12              82672 
                1518803958.003315                 12              82672 
