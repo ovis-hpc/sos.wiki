@@ -91,14 +91,14 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 === Importing CSV into SOS ===
 
 1. Create a container if you don't already have one:
- sos-db --path /dir/my-container --create
+ > sos-db --path /dir/my-container --create
 
 2. Create the schema in the container:
- sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
+ > sos-schema --path /dir/my-container --add meminfo_E5-2698.schema.json
 
 3. Query the schema to see what's in it: <br>
 a. Using sos-schema:
- sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
+ > sos-schema --path /dir/my-container --query meminfo_E5-2698 --verbose
  meminfo_E5-2698
  Id   Type             Indexed      Name                            
  ---- ---------------- ------------ --------------------------------
@@ -114,6 +114,54 @@ a. Using sos-schema:
   47 JOIN             True         comp_time [component_id+timestamp]
   48 JOIN             True         job_comp_time [job_id+component_id+timestamp]
   49 JOIN             True         job_time_comp [job_id+timestamp+component_id]
+b. OR using sos-cmd:
+ > sos_cmd -C /home/gentile/Source/numsos/csvimport/test -l
+ schema :
+    name      : meminfo_E5-2698
+    schema_sz : 4904
+    obj_sz    : 384
+    id        : 129
+    -attribute : timestamp
+        type          : TIMESTAMP
+        idx           : 0
+        indexed       : 1
+        offset        : 8
+    -attribute : component_id
+        type          : UINT64
+        idx           : 1
+        indexed       : 1
+        offset        : 16
+    -attribute : job_id
+        type          : UINT64
+        idx           : 2
+        indexed       : 1
+        offset        : 24
+    ...
+    -attribute : DirectMap2M
+        type          : UINT64
+        idx           : 45
+        indexed       : 0
+        offset        : 368
+    -attribute : DirectMap1G
+        type          : UINT64
+        idx           : 46
+        indexed       : 0
+        offset        : 376
+    -attribute : comp_time
+        type          : JOIN
+        idx           : 47
+        indexed       : 1
+        offset        : 384
+    -attribute : job_comp_time
+        type          : JOIN
+        idx           : 48
+        indexed       : 1
+        offset        : 384
+    -attribute : job_time_comp
+        type          : JOIN
+        idx           : 49
+        indexed       : 1
+        offset        : 384
 
 Import the CSV data into the container:
  sos-import-csv --path /dir/my-container --schema meminfo_E5-2698 --map meminfo_E5-2698.map.json --csv meminfo_E5-2698.1000
