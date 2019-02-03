@@ -5,6 +5,7 @@ TBD
 The following will build sos and numsos into the directory /home/XXX/BuildSos
 
 1. If you are in a modules environment, load the module for python-2.7
+
 2. Building sos:
  cd into the top level sos checkout directory
  autogen.sh
@@ -13,6 +14,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
  ../configure --prefix=/home/XXX/BuildSos --enable-python
  make
  make install
+
 3. Building numsos
  cd into the top level numsos checkout directory
  autogen.sh
@@ -21,6 +23,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
  ../configure --prefix=/home/XXX/BuildSos --with-sos=/home/XXX/BuildSos
  make
  make install
+
 4. Setting your environment variables
  export PATH=/home/XXX/BuildSos/bin:$PATH
  export PYTHONPATH=/home/XXX/BuildSos/lib/python2.7/site-packages:$PYTHONPATH
