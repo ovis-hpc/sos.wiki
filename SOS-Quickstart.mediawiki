@@ -25,6 +25,8 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
  make install
 
 4. Directory Structure
+
+
 The build will result in /home/XXX/BuildSos/lib/python2.7/site-packages with sosdb and numsos modules. The sosdb module includes the DataSet class and also the Array and Sos modules, which are written in C for efficiency. The numsos module includes the DataSource, DataSink, Stack, and Transform classes.
 
 5. Setting your environment variables
