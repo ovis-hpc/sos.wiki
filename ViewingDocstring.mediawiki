@@ -4,49 +4,49 @@ For example, DataSource.py contains the following:
 
 
   class DataSource(object):
-#
+ #
     DEF_LIMIT     = 4096
     DEF_COL_WIDTH = 16
-#
+ #
     """Implements a generic analysis Transform data source.
-#
+ #
     A DataSource  is a  generic interface to  a container.  An program
     does  not instantiate  the  DataSource, rather  it instantiates  a
     SosDataSource or CsvDataSource. A SosDataSource is backed by a SOS
     Container, and a CsvDataSource is backed by a text file.
-#
+ #
     The get_results() method of a DataSource returns data as a
     DataSet. A DataSet encapsulates on or more named data series. See
     the DataSet class for more information.
-#
+ #
     """
     def __init__(self):
         self.window = self.DEF_LIMIT
         self.col_width = self.DEF_COL_WIDTH
         self.last_result = None
-#
+ #
     ...
-#
+ #
     def show(self, limit=None, file=sys.stdout, reset=True):
         """Output the data specified by the select() method
-#
+ #
         The data is output to the sys.stdout or can be overridden with
         the 'file' keyword parameter. This is a utility function that
         makes it easy for developers to test their select() arguments
         and visually inspec the data returned.
-#
+ #
         Keyword Parameters:
-#
+ #
         limit -- Specifies the maximum number of rows to print. The
                  default is DataSource.DEFAULT_LIMIT.
-#
+ #
         file  -- A Python FILE object to output data to. Default is
                  sys.stdout.
-#
+ #
         reset -- Restart the query at 1st matching row.
-#
+ #
         """
-#
+ #
         if limit is None:
             limit = self.window
         last_name = None
