@@ -48,7 +48,7 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
 | 1000 lines of CSV data
 |}
 
-==== File Examples ====
+==== File examples ====
  > more meminfo_E5-2698.schema.json
  { "name" : "meminfo_E5-2698", "attrs" : [
     { "name" : "timestamp", "type" : "timestamp", "index" : {} },
