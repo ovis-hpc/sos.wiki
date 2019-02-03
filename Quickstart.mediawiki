@@ -24,3 +24,21 @@ The following will build sos and numsos into the directory /home/XXX/BuildSos
  export PATH=/home/XXX/BuildSos/bin:$PATH
  export PYTHONPATH=/home/XXX/BuildSos/lib/python2.7/site-packages:$PYTHONPATH
 == Importing a CSV file and using the command line tools ==
+
+{| 
+| File 
+| Use With
+| Description
+|-
+| meminfo_E5-2698.schema.json
+| sos-schema --add
+| A schema definition file
+|- 
+| meminfo_E5-2698.map.json
+| sos-import-csv --map
+| A file that tells the import tool which CSV columns go to which schema attributes
+|-
+| meminfo_E5-2698.1000
+| sos-import-csv --csv
+| 1000 lines of CSV data
+|}
