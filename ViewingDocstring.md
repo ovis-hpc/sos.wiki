@@ -54,19 +54,19 @@ For example, DataSource.py contains the following:
             if last_name != col.schema_name:
                 last_name = col.schema_name
                 name = last_name
- ...
+    ...
 
 
 This documentation can be displayed within ipython. Some useful options:
 
-* Determining available functions:
+Determining available functions:
 
 
     Given a DataSet instance called 'src'
-     In [45]: %psearch src.s*
-     src.schema
-     src.select
-     src.set_col_width
-     src.set_window
-     src.show
-     ...  
+    In [45]: %psearch src.s*
+    src.schema
+    src.select
+    src.set_col_width
+    src.set_window
+    src.show
+    ...  
