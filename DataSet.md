@@ -97,3 +97,24 @@ Using functions on a DataSet:
         179.,  179.,  179.,  179.,  180.,  180.,  180.,  180.,  180.,
         180.,  180.,  180.,  180.,  180.])
 
+
+Using functions on the numpy array:
+
+
+    # Use the call that returns the data Series as a numpy array and operate on it with a function
+    In [23]: foo = dst.array('component_id')
+
+    In [24]: foo
+    Out[24]: 
+    array([ 176.,  176.,  176.,  176.,  176.,  176.,  176.,  176.,  176.,
+        176.,  177.,  ... 179.,  180.,  180.,  180.,  180.,  180.,
+        180.,  180.,  180.,  180.,  180.])
+
+    In [25]: foo*=2
+
+    In [26]: foo
+    Out[26]: 
+    array([ 352.,  352.,  352.,  352.,  352.,  352.,  352.,  352.,  352.,
+        352.,  354.,  ... 358.,  360.,  360.,  360.,  360.,  360.,
+        360.,  360.,  360.,  360.,  360.])
+
