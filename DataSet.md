@@ -232,3 +232,6 @@ DataSets also support multivariate and statistical functions of Series in the Da
     # Some statistical functions are also defined:
     In [56]: foo.array('(Active/MemTotal)').max()
     Out[56]: 0.0051763412917759863
+
+
+The _Transform_ class in numSOS provides an interface meant to simplify complex operations on DataSets.
