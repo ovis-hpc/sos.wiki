@@ -12,4 +12,4 @@
 ### Reference Docs ###
 * [numSOS overview](files/numsos.10-24-2018.pdf "numSOS overview PDF") - python queries to numSOS data objects. May not be current.
 #### Examples ####
-* [[Select with format|SelectExample]]
+* [[Select with ColSpec|SelectExample]]
