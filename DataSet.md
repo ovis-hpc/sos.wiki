@@ -77,6 +77,7 @@ This is illustrated below, using the build, environment variables, and CSV data 
     10 results
 
     # This next call returns the Series, with _zero-copy_, as a numpy ndarray, which allows it to be used directly in numpy calls
+    # Note that this only works for a _single variable_
     In [14]: dst.array('timestamp')
     Out[14]: 
     array(['2018-02-16T17:59:13.002825', '2018-02-16T17:59:14.002779',
