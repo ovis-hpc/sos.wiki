@@ -1,4 +1,4 @@
-To facilitate computations, including storage of intermediate results, the _Stack_ class enables manipulations of _DataSets_ as a stack. The _Transform_ class has a Stack and enables operations on that stack. It is initially populated from a _DataSource_, which therefore eases the model of reading in raw data from an existing database, using it as the basis for some derived data (e.g., rates, thresholds), and saving the derived data. One can still access the _DataSets_ and their _Series_ as numpy ndarrays for more complex analyses (e.g., region of interest detection and classification).
+To facilitate computations, including storage of intermediate results, the _Stack_ class enables manipulations of _DataSets_ as a stack. The _Transform_ class has a Stack and enables operations on that stack. It can be initially populated from a _DataSource_, which therefore eases the model of reading in raw data from an existing database, using it as the basis for some derived data (e.g., rates, thresholds), and saving the derived data. Items can also be pushed onto the Stack from externally. One can still access the _DataSets_ and their _Series_ as numpy ndarrays for more complex analyses (e.g., region of interest detection and classification).
 
 
-Page under development...
+The material on this page is current notes while oceandlr is working through this. 
