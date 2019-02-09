@@ -87,7 +87,7 @@ Using functions on a DataSet:
 
     In [20]: dst['component_id']+=1
 
-    # Use the call that returns the data Series as an ndarray to see the updated values:
+    # Use the call that returns the data Series as an ndarray _for a single variable only_ to see the updated values:
     In [21]: dst.array('component_id')
     Out[21]: 
     array([ 176.,  176.,  176.,  176.,  176.,  176.,  176.,  176.,  176.,
