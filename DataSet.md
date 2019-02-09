@@ -119,6 +119,58 @@ You can also use python functions on the numpy array:
         360.,  360.,  360.,  360.,  360.])
 
 
+Show can be used to show values, without changing the base data:
+
+
+    In [27]: dst1['Active'].show(limit=10)
+          Active 
+    ---------------- 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+    ---------------- 
+    10 results
+
+
+    In [28]: (dst1['Active'] + 1 ).show(limit=10)
+      (Active+1) 
+    ---------------- 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+         82673.0 
+    ---------------- 
+    10 results
+
+    In [29]: dst1['Active'].show(limit=10)
+          Active 
+    ---------------- 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+         82672.0 
+    ---------------- 
+    10 results
+
 
 DataSets also support multivariate and statistical functions of Series in the DataSet:
 
