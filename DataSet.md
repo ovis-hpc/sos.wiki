@@ -59,9 +59,26 @@ This is illustrated below, using the build, environment variables, and CSV data 
     In [12]: dst['timestamp']
     Out[12]: <sosdb.DataSet.DataSet at 0x7f669c1ee510>
 
+    # Multiple variables are supported in the DataSet
+    In [13]: dst['component_id','Active'].show(limit=10)
+    component_id           Active 
+    ---------------- ---------------- 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+            12.0          82672.0 
+    ---------------- ---------------- 
+    10 results
+
     # This next call returns the Series, with _zero-copy_, as a numpy ndarray, which allows it to be used directly in numpy calls
-    In [13]: dst.array('timestamp')
-    Out[13]: 
+    In [14]: dst.array('timestamp')
+    Out[14]: 
     array(['2018-02-16T17:59:13.002825', '2018-02-16T17:59:14.002779',
        '2018-02-16T17:59:15.003613', '2018-02-16T17:59:16.003451',
        '2018-02-16T17:59:17.003245', '2018-02-16T17:59:18.003056',
