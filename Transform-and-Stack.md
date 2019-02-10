@@ -88,7 +88,7 @@ This leverages that fact that the _select_ statement, was ordered by 'comp_time'
 
 If you had passed a _DataSource_ as a parameter, you can load its data onto the Stack: 
 
-    In [24]: t_src = Transform(src,None)
+    In [24]: t_src = Transform(src, None)
 
     In [25]: t_src.show()
 
@@ -97,3 +97,45 @@ If you had passed a _DataSource_ as a parameter, you can load its data onto the 
 
     In [27]: t_src.show()
     [TOP] 1000  ['timestamp', 'component_id', 'Active']
+
+
+In this case, the data is ordered by the indicies of the SOS database. As shown by the query below:
+     > sos_cmd -C /dir/my-container -l
+    schema :
+    name      : meminfo_E5-2698
+    schema_sz : 4904
+    obj_sz    : 384
+    id        : 129
+    -attribute : timestamp
+        type          : TIMESTAMP
+        idx           : 0
+        indexed       : 1
+        offset        : 8
+    -attribute : component_id
+        type          : UINT64
+        idx           : 1
+        indexed       : 1
+        offset        : 16
+    -attribute : job_id
+        type          : UINT64
+        idx           : 2
+        indexed       : 1
+        offset        : 24
+    ...
+    -attribute : comp_time
+        type          : JOIN
+        idx           : 47
+        indexed       : 1
+        offset        : 384
+    -attribute : job_comp_time
+        type          : JOIN
+        idx           : 48
+        indexed       : 1
+        offset        : 384
+    -attribute : job_time_comp
+        type          : JOIN
+        idx           : 49
+        indexed       : 1
+        offset        : 384
+
+Currently, I have Issue 3 to determine if the return order is deterministic on the first attribute. If so, then the default order in the DataSet will be comp_time, as it was in the previous case, where we explicitly used the order_by in the select query to ensure the order.
