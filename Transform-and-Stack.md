@@ -245,6 +245,21 @@ Currently, operations that fail, remove the item from the Stack. This is issue 2
     [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
 
    
+_Series_ can be renamed (This is a SOS feature, does not require numSOS):
+
+    # Starting from:
+    In [144]: t.show()
+    [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'Junk']
+
+    In [145]: t.top().rename('Active','Foo')
+
+    In [146]: t.show()
+    [TOP] 1000  ['timestamp', 'component_id', 'Foo', 'MemFree']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'Junk']
+
+
+
 
 
 
