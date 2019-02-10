@@ -193,3 +193,71 @@ Changing the select for a _DataSource_ once it has been pushed onto the _Stack_ 
 
       In [77]: t.show()
       [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
+
+
+Currently, operations that fail, remove the item from the Stack. This is issue 2; I believe there are plans to change this behavior. Operations that succeed replace the top item. You can duplicate items you want to preserve. Operations also have return values which can be pushed to the stack:
+
+    In [87]: t = Transform(None, None)
+
+    In [88]: src.select(['timestamp','component_id','Active','MemFree'],from_ = ['meminfo_E5-2698'],order_by = 'comp_time')
+
+    In [89]: t.push(dst1)
+    Out[89]: <sosdb.DataSet.DataSet at 0x7f22d6bbd290>
+
+    In [90]: t.show()
+    [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+    # duplicate the top item
+    In [91]: t.dup()
+    Out[91]: <sosdb.DataSet.DataSet at 0x7f22d6bbd290>
+
+    In [92]: t.show()
+    [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+    # a failed operation currently removes the item on the top of the stack that it failed upon:
+    In [93]: t.diff(['Inactive'], group_name='component_id',keep=['timestamp','component_id','Inactive'])
+    ---------------------------------------------------------------------------
+    KeyError                                  Traceback (most recent call last)
+    <ipython-input-93-d1b9acf0438c> in <module>()
+    ----> 1 t.diff(['Inactive'], group_name='component_id',keep=['timestamp','component_id','Inactive'])
+    ....
+    KeyError: 'Inactive'
+
+    In [94]: t.show()
+    [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+
+    # do a duplicate in preparation:
+    In [95]: t.dup()
+    Out[95]: <sosdb.DataSet.DataSet at 0x7f22d6bbd290>
+
+    In [96]: t.show()
+    [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+    # A successful query replaces the top item:
+    In [97]: t.diff(['Active'], group_name='component_id',keep=['timestamp','component_id','Active'])
+    Out[97]: <sosdb.DataSet.DataSet at 0x7f22d6bbd150>
+
+    In [98]: t.show()
+    [TOP]  900  ['timestamp', 'component_id', 'Active', 'Active_diff']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+    # the functions return datasets which can also be stored in variables and pushed to the stack:
+    In [99]: foo = t.diff(['Active'], group_name='component_id',keep=['timestamp','component_id','Active'])
+
+    # Note that doing the diff has decreased the number of items in the series (now 800):
+    In [100]: t.show()
+    [TOP]  800  ['timestamp', 'component_id', 'Active', 'Active_diff']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+    In [101]: t.push(foo)
+    Out[101]: <sosdb.DataSet.DataSet at 0x7f22d6bbdd90>
+
+    In [102]: t.show()
+    [TOP]  800  ['timestamp', 'component_id', 'Active', 'Active_diff']
+    [  1]  800  ['timestamp', 'component_id', 'Active', 'Active_diff']
+    [  2] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+
