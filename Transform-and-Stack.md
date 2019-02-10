@@ -27,6 +27,7 @@ To facilitate computations, including storage of intermediate results, the _Stac
 The _Transform_ can initially populated from a _DataSource_, which therefore eases the model of reading in raw data from an existing database, using it as the basis for some derived data (e.g., rates, thresholds), and saving the derived data. Items can also be pushed onto the Stack from externally. This is illustrated below:
 
 In python, you can store your setup material in a file and load it:
+   
     > cat loads.py
     from sosdb import Sos
     from numsos.DataSource import SosDataSource
