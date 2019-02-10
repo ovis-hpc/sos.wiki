@@ -143,5 +143,30 @@ In this case, the data is ordered by the indicies of the SOS database. As shown 
 Currently, I have Issue 3 to determine if the return order is deterministic on the first attribute. If so, then the default order in the DataSet will be comp_time, as it was in the previous case, where we explicitly used the order_by in the select query to ensure the order. 
 
 
+When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will appear to be that of the last select on the source. Additional calls to select and begin will add additional items to the _Stack_:
+
+      In [60]: t_src = Transform(src, None);
+
+      In [61]: t_src.show()
+
+      In [62]: t_src.begin()
+      Out[62]: <sosdb.DataSet.DataSet at 0x7f22d6c00950>
+
+      In [63]: t_src.show()
+      [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+      In [64]: src.select(['timestamp','component_id','Inactive'],from_ = ['meminfo_E5-2698'],order_by = 'comp_time')
+
+      In [65]: t_src.show()
+      [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+      In [66]: t_src.begin()
+      Out[66]: <sosdb.DataSet.DataSet at 0x7f22d6bbd950>
+
+      In [67]: t_src.show()
+      [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
+      [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+
 
 
