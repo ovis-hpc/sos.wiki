@@ -195,7 +195,7 @@ Changing the select for a _DataSource_ once it has been pushed onto the _Stack_ 
       [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
 
 
-Currently, operations that fail, remove the item from the Stack. This is issue 2; I believe there are plans to change this behavior. Operations that succeed replace the top item. You can duplicate items you want to preserve. Operations also have return values which can be pushed to the stack:
+Currently, operations that fail, remove the item from the Stack. This is issue 2; I believe there are plans to change this behavior. Operations that succeed replace the top item. You can duplicate items you want to preserve. 
 
     In [87]: t = Transform(None, None)
 
@@ -244,20 +244,10 @@ Currently, operations that fail, remove the item from the Stack. This is issue 2
     [TOP]  900  ['timestamp', 'component_id', 'Active', 'Active_diff']
     [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
 
-    # the functions return datasets which can also be stored in variables and pushed to the stack:
-    In [99]: foo = t.diff(['Active'], group_name='component_id',keep=['timestamp','component_id','Active'])
-
-    # Note that doing the diff has decreased the number of items in the series (now 800):
-    In [100]: t.show()
-    [TOP]  800  ['timestamp', 'component_id', 'Active', 'Active_diff']
-    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
-
-    In [101]: t.push(foo)
-    Out[101]: <sosdb.DataSet.DataSet at 0x7f22d6bbdd90>
-
-    In [102]: t.show()
-    [TOP]  800  ['timestamp', 'component_id', 'Active', 'Active_diff']
-    [  1]  800  ['timestamp', 'component_id', 'Active', 'Active_diff']
-    [  2] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+   
 
 
+
+
+
+Next: need iteration examples
