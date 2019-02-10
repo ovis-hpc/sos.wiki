@@ -100,6 +100,7 @@ If you had passed a _DataSource_ as a parameter, you can load its data onto the 
 
 
 In this case, the data is ordered by the indicies of the SOS database. As shown by the query below:
+    
      > sos_cmd -C /dir/my-container -l
      schema :
      name      : meminfo_E5-2698
