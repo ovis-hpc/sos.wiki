@@ -168,5 +168,26 @@ When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will 
       [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
 
 
+Changing the select for a _DataSource_ once it has been pushed onto the _Stack_ does not change the _Stack_:
+      In [69]: t = Transform(None, None)
 
+      In [70]: dst1 = src.get_results()
 
+      In [71]: dst1.series
+      Out[71]: ['timestamp', 'component_id', 'Inactive']
+
+      In [72]: t.push(dst1)
+      Out[72]: <sosdb.DataSet.DataSet at 0x7f22d6bbdb10>
+
+      In [73]: t.show()
+      [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
+
+      In [74]: src.select(['timestamp','component_id','Active','MemFree'],from_ = ['meminfo_E5-2698'],order_by = 'comp_time')
+
+      In [75]: dst1 = src.get_results()
+
+      In [76]: dst1.series
+      Out[76]: ['timestamp', 'component_id', 'Active', 'MemFree']
+
+      In [77]: t.show()
+      [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
