@@ -170,6 +170,7 @@ When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will 
 
 
 Changing the select for a _DataSource_ once it has been pushed onto the _Stack_ does not change the _Stack_:
+      
       In [69]: t = Transform(None, None)
 
       In [70]: dst1 = src.get_results()
