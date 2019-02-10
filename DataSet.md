@@ -234,6 +234,14 @@ DataSets also support multivariate and statistical functions of Series in the Da
     Out[56]: 0.0051763412917759863
 
   
+Series can be renamed; this is particularly useful when the name is unwieldy (as after an operation, as shown above)
 
+    In [148]: dst1.series
+    Out[148]: ['timestamp', 'component_id', 'Active', 'Junk']
+
+    In [149]: dst1.rename('Junk','Foo')
+
+    In [150]: dst1.series
+    Out[150]: ['timestamp', 'component_id', 'Active', 'Foo']
 
 The _Transform_ class in numSOS provides an interface meant to simplify complex operations on DataSets.
