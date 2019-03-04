@@ -1,4 +1,4 @@
 __NOTOC__
-== Scalable Object Store (SOS) ==
+== Scalable Object Store (SOS) and NumSOS ==
 
-SOS is in pre-release. Pre-release versions will be releases in the code and will be announced as issues. The latest version announcement should be pinned in the issues.
+SOS and NumSOS are in pre-release. Pre-release versions will be releases in the code and will be announced as issues. The latest version announcement should be pinned in the issues.
