@@ -1,3 +1,37 @@
+== Select and OrderBy ==
+
+Examples of _select_ with _order_by_ are in [[DataSet and numpy ndarray|DataSet]]. 
+If the order_by keyword is omitted, the 1st attribute in the column list is used:
+
+    In [5]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], order_by='comp_time')
+
+    In [6]: src.show(limit=4)
+    meminfo_E5-2698                                                 
+    timestamp       component_id    Active          MemTotal        
+    --------------- --------------- --------------- --------------- 
+    (1518803953, 3055)              12           82672       131899340 
+    (1518803954, 2905)              12           82672       131899340 
+    (1518803955, 2761)              12           82672       131899340 
+    --------------- --------------- --------------- --------------- 
+    4 record(s)
+    
+    # When no order_by is used, the first indexed column, in this case, timestamp is used:
+    In [9]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'])
+
+    In [10]: src.show(limit=4)
+    meminfo_E5-2698                                                 
+    timestamp       component_id    Active          MemTotal        
+    --------------- --------------- --------------- --------------- 
+    (1518803953, 1846)              35          211076       131899340 
+    (1518803953, 1961)              17          218128       131899340 
+    (1518803953, 1979)             162          748460       131899340 
+    --------------- --------------- --------------- --------------- 
+    4 record(s)
+
+ If this attribute is not indexed, the code will generate an exception. 
+
+
+
 == Select With ColSpec ==
 
 You may need to define your function for use in the ColSpec for formatting:
