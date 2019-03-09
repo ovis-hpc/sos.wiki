@@ -63,6 +63,19 @@ You can push the current DataSet to the Stack in a Transform:
     [TOP] 1000  ['timestamp', 'component_id', 'Active']
 
 
+You can examine the DataSet at the top of the Stack:
+
+    In [13]: t.top().show(limit=3)
+       timestamp     component_id           Active 
+    ---------------- ---------------- ---------------- 
+    2018-02-16T17:59:13.003055             12.0          82672.0 
+    2018-02-16T17:59:14.002905             12.0          82672.0 
+    2018-02-16T17:59:15.002761             12.0          82672.0 
+    ---------------- ---------------- ---------------- 
+    3 results
+
+
+
 To get delta values for Active, you need to subtract values of Active, grouped by component_id and in timestamp order. You can do this by the following:
 
     # The operation will operate on the DataSet at the top of the Stack.
