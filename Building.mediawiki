@@ -1,5 +1,5 @@
 === Building SOS (and numsos) FROM SOURCE ===
-See [[QuickStart|QuickStart]]
+See [[SOS QuickStart|SOS_QuickStart]]
 
 
 === Building SOS and LDMS together using the PACKAGING REPO (OVIS/LDMS+SOS+Pkg)===
