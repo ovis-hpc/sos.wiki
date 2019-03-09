@@ -85,7 +85,7 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
 You may need to define your function for use in the ColSpec for formatting:
 
 
-from sosdb import Sos
+ from sosdb import Sos
  from numsos.DataSource import SosDataSource
  import datetime as dt
  # 
