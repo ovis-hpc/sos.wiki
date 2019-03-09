@@ -113,7 +113,7 @@ If you had passed a _DataSource_ as a parameter, you can load its data onto the 
     In [27]: t_src.show()
     [TOP] 1000  ['timestamp', 'component_id', 'Active']
 
-
+FIX: This next bit may be wrong. Issue #8 to determine if DataSource needs to have had a select called.
 In this case, the data is ordered by the indicies of the SOS database. As shown by the query below:
     
      > sos_cmd -C /dir/my-container -l
@@ -153,8 +153,6 @@ In this case, the data is ordered by the indicies of the SOS database. As shown 
         idx           : 49
         indexed       : 1
         offset        : 384
-
-Currently, I have Issue 3 to determine if the return order is deterministic on the first attribute. If so, then the default order in the DataSet will be comp_time, as it was in the previous case, where we explicitly used the order_by in the select query to ensure the order. 
 
 When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will appear to be that of the last select on the source. Additional calls to select and begin will add additional items to the _Stack_:
 
