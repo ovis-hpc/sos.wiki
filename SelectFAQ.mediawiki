@@ -30,7 +30,7 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
     
     
     # If we create a database with no indexes (see query below):
-
+    
     > sos_cmd -C /home/gentile/Source/numsos/csvimport/baddb -l
     schema :
     name      : meminfo_E5-2698_NOINDEX
