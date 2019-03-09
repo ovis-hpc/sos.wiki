@@ -1,6 +1,6 @@
 == Select and OrderBy ==
 
-Examples of _select_ with _order_by_ are in [[DataSet|DataSet]]. 
+Examples of _select_ with _order_by_ are in [[DataSet and numpy ndarray|DataSet]]. 
 If the order_by keyword is omitted, the 1st attribute in the column list is used. If this attribute is not indexed, the code will generate an exception. 
 
     In [5]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], order_by='comp_time')
