@@ -129,7 +129,7 @@ a. Using sos-schema:
   47 JOIN             True         comp_time [component_id+timestamp]
   48 JOIN             True         job_comp_time [job_id+component_id+timestamp]
   49 JOIN             True         job_time_comp [job_id+timestamp+component_id]
-b. OR using sos-cmd:
+b. OR using sos_cmd:
  > sos_cmd -C /dir/my-container -l
  schema :
     name      : meminfo_E5-2698
