@@ -17,7 +17,7 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
     
     # When no order_by is used, the first indexed column, in this case, timestamp is used:
     In [9]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'])
-
+    
     In [10]: src.show(limit=4)
     meminfo_E5-2698                                                 
     timestamp       component_id    Active          MemTotal        
