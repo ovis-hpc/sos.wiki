@@ -156,7 +156,6 @@ In this case, the data is ordered by the indicies of the SOS database. As shown 
 
 Currently, I have Issue 3 to determine if the return order is deterministic on the first attribute. If so, then the default order in the DataSet will be comp_time, as it was in the previous case, where we explicitly used the order_by in the select query to ensure the order. 
 
-
 When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will appear to be that of the last select on the source. Additional calls to select and begin will add additional items to the _Stack_:
 
       In [60]: t_src = Transform(src, None);
