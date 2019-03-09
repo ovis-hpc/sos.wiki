@@ -68,7 +68,7 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
     XXX/DataSource.pyc in select(self, columns, where, order_by, from_, unique)
     618         """
     619         self.query_ = Sos.Query(self.cont)
---> 620         self.query_.select(columns, where=where, from_ = from_, order_by = order_by, unique = unique)
+    --> 620         self.query_.select(columns, where=where, from_ = from_, order_by = order_by, unique = unique)
     621 
     622         col_no = 0
     
