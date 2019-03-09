@@ -1,6 +1,7 @@
 == Prerequisites ==
 == Getting the Source ==
-TBD
+Download here from GitHub
+
 == Building the Source (and setting ENV variables) ==
 The following will build sos and numsos into the directory /home/XXX/BuildSos
 
