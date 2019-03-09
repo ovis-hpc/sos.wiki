@@ -1,4 +1,6 @@
- You may need to define your function for use in the ColSpec for formatting:
+== Select With ColSpec ==
+
+You may need to define your function for use in the ColSpec for formatting:
 
 
 from sosdb import Sos
