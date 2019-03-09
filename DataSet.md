@@ -38,13 +38,18 @@ This is illustrated below, using the build, environment variables, and CSV data 
     timestamp       component_id    Active          
     --------------- --------------- --------------- 
     (1518803953, 2825)             175          216756 
-    (1518803954, 2779)             175          216756 
-    (1518803955, 3613)             175          216756 
+    (1518803954, 2780)             175          216756 
+    (1518803955, 3614)             175          216756 
     (1518803956, 3451)             175          216756 
+    (1518803957, 3245)             175          216756 
+    (1518803958, 3056)             175          216756 
+    (1518803959, 1220)             175          216756 
     ...
-    (1518803962, 2661)             179          209712 
+    (1518803961, 2806)             179          209712 
+    (1518803962, 2662)             179          209712 
     --------------- --------------- --------------- 
     50 record(s)
+
 
     In [9]: dst = src.get_results()
 
@@ -57,36 +62,37 @@ This is illustrated below, using the build, environment variables, and CSV data 
     # This next call returns another DataSet with the Series, which allows it to be composed in functions with other DataSets
 
     In [12]: dst['timestamp']
-    Out[12]: <sosdb.DataSet.DataSet at 0x7f669c1ee510>
+    Out[12]: <sosdb.DataSet.DataSet at 0x7f5df329d290>
 
     # Multiple variables are supported in the DataSet
-    In [13]: dst['component_id','Active'].show(limit=10)
-    component_id           Active 
-    ---------------- ---------------- 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-            12.0          82672.0 
-    ---------------- ---------------- 
+    In [13]: dst['timestamp','component_id','Active'].show(limit=10)
+       timestamp     component_id           Active 
+    ---------------- ---------------- ---------------- 
+    2018-02-16T17:59:13.002825            175.0         216756.0 
+    2018-02-16T17:59:14.002780            175.0         216756.0 
+    2018-02-16T17:59:15.003614            175.0         216756.0 
+    2018-02-16T17:59:16.003451            175.0         216756.0 
+    2018-02-16T17:59:17.003245            175.0         216756.0 
+    2018-02-16T17:59:18.003056            175.0         216756.0 
+    2018-02-16T17:59:19.001220            175.0         216756.0 
+    2018-02-16T17:59:20.002107            175.0         216756.0 
+    2018-02-16T17:59:21.002038            175.0         216756.0 
+    2018-02-16T17:59:22.003040            175.0         216756.0 
+    ---------------- ---------------- ---------------- 
     10 results
+
 
     # This next call returns the Series, with _zero-copy_, as a numpy ndarray, which allows it to be used directly in numpy calls
     # Note that this only works for a _single variable_
     In [14]: dst.array('timestamp')
     Out[14]: 
-    array(['2018-02-16T17:59:13.002825', '2018-02-16T17:59:14.002779',
-       '2018-02-16T17:59:15.003613', '2018-02-16T17:59:16.003451',
+    array(['2018-02-16T17:59:13.002825', '2018-02-16T17:59:14.002780',
+       '2018-02-16T17:59:15.003614', '2018-02-16T17:59:16.003451',
        '2018-02-16T17:59:17.003245', '2018-02-16T17:59:18.003056',
-       '2018-02-16T17:59:19.001219', '2018-02-16T17:59:20.002106',
+       '2018-02-16T17:59:19.001220', '2018-02-16T17:59:20.002107',
        ...
-       '2018-02-16T17:59:21.002805', '2018-02-16T17:59:22.002661'], dtype='datetime64[us]')
-
+    '2018-02-16T17:59:19.001032', '2018-02-16T17:59:20.001899',
+    '2018-02-16T17:59:21.002806', '2018-02-16T17:59:22.002662'], dtype='datetime64[us]')
 
 
 Using functions on a DataSet:
@@ -101,7 +107,7 @@ Using functions on a DataSet:
 
     # Use the call that returns the data Series as a DataSet with a Series and operate on it with a function
     In [19]: dst['component_id']
-    Out[19]: <sosdb.DataSet.DataSet at 0x7f669c17ae10>
+    Out[19]: <sosdb.DataSet.DataSet at 0x7f5df826f3d0>
 
     In [20]: dst['component_id']+=1
 
@@ -140,52 +146,52 @@ You can also use python functions on the numpy array:
 Show can be used to show values, without changing the base data:
 
 
-    In [27]: dst1['Active'].show(limit=10)
+    In [27]: dst['Active'].show(limit=10)
           Active 
     ---------------- 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
     ---------------- 
     10 results
 
 
-    In [28]: (dst1['Active'] + 1 ).show(limit=10)
+    In [28]: (dst['Active'] + 1 ).show(limit=10)
       (Active+1) 
     ---------------- 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
-         82673.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
+        216757.0 
     ---------------- 
     10 results
 
-    In [29]: dst1['Active'].show(limit=10)
+    In [29]: dst['Active'].show(limit=10)
           Active 
     ---------------- 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
-         82672.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
+        216756.0 
     ---------------- 
     10 results
 
@@ -193,8 +199,10 @@ Show can be used to show values, without changing the base data:
 DataSets also support multivariate and statistical functions of Series in the DataSet:
 
     # Use the call that returns a DataSet with multiple Series
-    In [40]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], where =    [['component_id', Sos.COND_GE, 175]], order_by 
+    In [41]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], where =    [['component_id', Sos.COND_GE, 175]], order_by 
     ...: = 'comp_time')
+
+    In [42]: dst = src.get_results()
 
     In [43]: dst.series
     Out[43]: ['timestamp', 'component_id', 'Active', 'MemTotal']
@@ -236,12 +244,12 @@ DataSets also support multivariate and statistical functions of Series in the Da
   
 Series can be renamed; this is particularly useful when the name is unwieldy (as after an operation, as shown above)
 
-    In [148]: dst1.series
-    Out[148]: ['timestamp', 'component_id', 'Active', 'Junk']
+    In [148]: dst.series
+    Out[148]: ['timestamp', 'component_id', 'Active', 'MemTotal', '(Active/MemTotal)']
 
-    In [149]: dst1.rename('Junk','Foo')
+    In [149]: dst.rename('(Active/MemTotal)','ActiveRatio')
 
-    In [150]: dst1.series
-    Out[150]: ['timestamp', 'component_id', 'Active', 'Foo']
+    In [150]: dst.series
+    Out[150]: ['timestamp', 'component_id', 'Active', 'MemTotal', 'ActiveRatio']
 
 The _Transform_ class in numSOS provides an interface meant to simplify complex operations on DataSets.
