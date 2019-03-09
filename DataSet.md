@@ -30,8 +30,8 @@ This is illustrated below, using the build, environment variables, and CSV data 
     job_comp_time                          48 JOIN         True     job_id, component_id, timestamp
     job_time_comp                          49 JOIN         True     job_id, timestamp, component_id
 
-    In [7]: src.select(['timestamp','component_id','Active'], from_ = ['meminfo_E5-2698'], where =   [['component_id', Sos.COND_GE, 175]], order_by = 'comp_time
-     ...: ')
+    In [7]: src.select(['timestamp','component_id','Active'], from_ = ['meminfo_E5-2698'], where =   [['component_id', Sos.COND_GE, 175]], order_by = 'comp_time')
+
 
     In [8]: src.show()
     meminfo_E5-2698                                 
@@ -199,8 +199,7 @@ Show can be used to show values, without changing the base data:
 DataSets also support multivariate and statistical functions of Series in the DataSet:
 
     # Use the call that returns a DataSet with multiple Series
-    In [41]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], where =    [['component_id', Sos.COND_GE, 175]], order_by 
-    ...: = 'comp_time')
+    In [41]: src.select(['timestamp','component_id','Active','MemTotal'], from_ = ['meminfo_E5-2698'], where =    [['component_id', Sos.COND_GE, 175]], order_by = 'comp_time')
 
     In [42]: dst = src.get_results()
 
