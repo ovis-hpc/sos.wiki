@@ -113,47 +113,6 @@ If you had passed a _DataSource_ as a parameter, you can load its data onto the 
     In [27]: t_src.show()
     [TOP] 1000  ['timestamp', 'component_id', 'Active']
 
-FIX: This next bit may be wrong. Issue #8 to determine if DataSource needs to have had a select called.
-In this case, the data is ordered by the indicies of the SOS database. As shown by the query below:
-    
-     > sos_cmd -C /dir/my-container -l
-     schema :
-     name      : meminfo_E5-2698
-     schema_sz : 4904
-     obj_sz    : 384
-     id        : 129
-     -attribute : timestamp
-        type          : TIMESTAMP
-        idx           : 0
-        indexed       : 1
-        offset        : 8
-     -attribute : component_id
-        type          : UINT64
-        idx           : 1
-        indexed       : 1
-        offset        : 16
-    -attribute : job_id
-        type          : UINT64
-        idx           : 2
-        indexed       : 1
-        offset        : 24
-     ...
-     -attribute : comp_time
-        type          : JOIN
-        idx           : 47
-        indexed       : 1
-        offset        : 384
-     -attribute : job_comp_time
-        type          : JOIN
-        idx           : 48
-        indexed       : 1
-        offset        : 384
-     -attribute : job_time_comp
-        type          : JOIN
-        idx           : 49
-        indexed       : 1
-        offset        : 384
-
 When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will appear to be that of the last select on the source. Additional calls to select and begin will add additional items to the _Stack_:
 
       In [60]: t_src = Transform(src, None);
