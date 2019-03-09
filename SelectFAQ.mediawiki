@@ -29,7 +29,34 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
     4 record(s)
 
 
-
+    #If we create a database with no indexes (see query below)
+    > sos_cmd -C /home/gentile/Source/numsos/csvimport/baddb -l
+    schema :
+    name      : meminfo_E5-2698_NOINDEX
+    schema_sz : 4616
+    obj_sz    : 384
+    id        : 129
+    -attribute : timestamp
+        type          : TIMESTAMP
+        idx           : 0
+        indexed       : 0
+        offset        : 8
+    -attribute : component_id
+        type          : UINT64
+        idx           : 1
+        indexed       : 0
+        offset        : 16
+    -attribute : job_id
+        type          : UINT64
+        idx           : 2
+        indexed       : 0
+        offset        : 24
+    -attribute : app_id
+        type          : UINT64
+        idx           : 3
+        indexed       : 0
+        offset        : 32
+    ...
 
 
 == Select With ColSpec ==
