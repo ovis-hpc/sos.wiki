@@ -27,9 +27,9 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
     (1518803953, 1979)             162          748460       131899340 
     --------------- --------------- --------------- --------------- 
     4 record(s)
-
-
-    #If we create a database with no indexes (see query below)
+    
+    
+    # If we create a database with no indexes (see query below):
 
     > sos_cmd -C /home/gentile/Source/numsos/csvimport/baddb -l
     schema :
@@ -59,6 +59,7 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
         offset        : 32
     ...
     
+    # Then the query with no order_by fails:
     
     In [9]: badsrc.select(['timestamp','component_id','Active'],from_ = ['meminfo_E5-2698_NOINDEX'])
     ---------------------------------------------------------------------------
