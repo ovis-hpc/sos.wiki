@@ -1,6 +1,15 @@
 Here we discuss some examples in numSOS under bin. We will use the example SOS database created in the [[QuickStart]]. Two things to note:
 1. That database had no job_info data (e.g., user name, job name). The examples in this directory assume the existence of such a database. Therefore, we will do some work arounds for this case.
-2. That database had two job ids: 5078835 and 0. (_NOTE: need example of how you can call the SOS database to find this out_)
+2. That database had two job ids: 5078835 and 0. This can be determined as follows:
+
+    In [8]: src.select(['job_id'],from_ = ['meminfo_E5-2698'],order_by = 'job_id')
+    
+    In [9]: dst = src.get_results()
+    
+    In [10]: myset = set(dst.array('job_id'))
+    
+    In [11]: print(myset)
+    set([0.0, 5078835.0])
 
 First, we discuss some related/support functions under numsos:
 ## Support functions
