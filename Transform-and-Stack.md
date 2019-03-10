@@ -1,5 +1,3 @@
-_The material on this page is current notes while @oceandlr is working through this._
-
 To facilitate computations, including storage of intermediate results, the _Stack_ class enables manipulations of _DataSets_ as a stack. The _Transform_ class has a Stack and enables operations on that stack.
 
     class Transform(object):
@@ -98,7 +96,7 @@ To get delta values for Active, you need to subtract values of Active, grouped b
     3 results
 
     
-This leverages that fact that the _select_ statement, was ordered by 'comp_time', which means the results are time ordered for each component. 
+This leverages that fact that the _select_ statement was ordered by 'comp_time', which means the results are time ordered for each component. 
 
 If you had passed a _DataSource_ as a parameter, you can load its data onto the Stack: 
 
@@ -113,32 +111,23 @@ If you had passed a _DataSource_ as a parameter, you can load its data onto the 
     In [27]: t_src.show()
     [TOP] 1000  ['timestamp', 'component_id', 'Active']
 
-When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will appear to be that of the last select on the source. Additional calls to select and begin will add additional items to the _Stack_:
+When a _Transform_ uses a _DataSource_, the data on the top of the _Stack_ will appear to be that of the last _select_ on the source. Additional calls to _select_ and _begin_ will add additional items to the _Stack_:
 
-      In [60]: t_src = Transform(src, None);
-
-      In [61]: t_src.show()
-
-      In [62]: t_src.begin()
-      Out[62]: <sosdb.DataSet.DataSet at 0x7f22d6c00950>
-
-      In [63]: t_src.show()
-      [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
-
+    
       In [64]: src.select(['timestamp','component_id','Inactive'],from_ = ['meminfo_E5-2698'],order_by = 'comp_time')
 
       In [65]: t_src.show()
-      [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+      [TOP] 1000  ['timestamp', 'component_id', 'Active']
 
       In [66]: t_src.begin()
       Out[66]: <sosdb.DataSet.DataSet at 0x7f22d6bbd950>
 
       In [67]: t_src.show()
       [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
-      [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+      [  1] 1000  ['timestamp', 'component_id', 'Active']
 
 
-Changing the select for a _DataSource_ once it has been pushed onto the _Stack_ does not change the _Stack_:
+Changing the _select_ for a _DataSource_ once it has been pushed onto the _Stack_ does not change the _Stack_:
       
       In [69]: t = Transform(None, None)
 
@@ -164,11 +153,15 @@ Changing the select for a _DataSource_ once it has been pushed onto the _Stack_ 
       [TOP] 1000  ['timestamp', 'component_id', 'Inactive']
 
 
-Currently, operations that fail, remove the item from the Stack. This is issue 2; I believe there are plans to change this behavior. Operations that succeed replace the top item. You can duplicate items you want to preserve. 
+Currently, operations that fail remove the item from the Stack. This is issue 2 -- under consideration is a debug mode where the entire stack would be copied and then be able to be restored, if an exception were thrown, however that would affect performance.
 
-    In [87]: t = Transform(None, None)
+Operations that succeed replace the top item. You can duplicate items you want to preserve: 
 
-    In [88]: src.select(['timestamp','component_id','Active','MemFree'],from_ = ['meminfo_E5-2698'],order_by = 'comp_time')
+    In [86]: t = Transform(None, None)
+
+    In [87]: src.select(['timestamp','component_id','Active','MemFree'],from_ = ['meminfo_E5-2698'],order_by = 'comp_time')
+
+    In [88]: dst1 = src.get_results()
 
     In [89]: t.push(dst1)
     Out[89]: <sosdb.DataSet.DataSet at 0x7f22d6bbd290>
@@ -184,6 +177,15 @@ Currently, operations that fail, remove the item from the Stack. This is issue 2
     [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
     [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
 
+   # A successful query replaces the top item:
+    In [93]: t.diff(['Active'], group_name='component_id',keep=['timestamp','component_id','Active'])
+    Out[93]: <sosdb.DataSet.DataSet at 0x7f22d6bbd150>
+
+    In [94]: t.show()
+    [TOP]  900  ['timestamp', 'component_id', 'Active', 'Active_diff']
+    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
+
+
     # a failed operation currently removes the item on the top of the stack that it failed upon:
     In [93]: t.diff(['Inactive'], group_name='component_id',keep=['timestamp','component_id','Inactive'])
     ---------------------------------------------------------------------------
@@ -193,25 +195,8 @@ Currently, operations that fail, remove the item from the Stack. This is issue 2
     ....
     KeyError: 'Inactive'
 
-    In [94]: t.show()
+    In [95]: t.show()
     [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
-
-
-    # do a duplicate in preparation:
-    In [95]: t.dup()
-    Out[95]: <sosdb.DataSet.DataSet at 0x7f22d6bbd290>
-
-    In [96]: t.show()
-    [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
-    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
-
-    # A successful query replaces the top item:
-    In [97]: t.diff(['Active'], group_name='component_id',keep=['timestamp','component_id','Active'])
-    Out[97]: <sosdb.DataSet.DataSet at 0x7f22d6bbd150>
-
-    In [98]: t.show()
-    [TOP]  900  ['timestamp', 'component_id', 'Active', 'Active_diff']
-    [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
 
    
 _Series_ can be renamed (This is a SOS feature, does not require numSOS):
