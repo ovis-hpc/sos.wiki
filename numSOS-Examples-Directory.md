@@ -57,8 +57,8 @@ Supports getting command line arguments, including parsing time arguments. Some 
             "        m - minutes\n" \
             "        h - hours\n" \
             "        d - days\n")
-
- ...
+    
+     ...
 
 
 Example:
