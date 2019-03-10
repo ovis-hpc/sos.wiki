@@ -1,6 +1,5 @@
 Some numSOS examples are in the Source under bin:
 
-=== mem_used ===
   
   #!/usr/bin/env python
   from __future__ import print_function
