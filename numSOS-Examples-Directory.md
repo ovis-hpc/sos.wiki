@@ -3,7 +3,7 @@ Here we discuss some examples in numSOS under bin.
 First, though, some related/support functions are under numsos:
 ## Support functions
 ### ArgParse
-Supports getting command line arguments, including parsing time arguments. Some predefined arguments are:
+Supports getting command line arguments, including parsing time arguments. Some predefined arguments are in the code as follows:
 
     class ArgParse(object):
     def __init__(self, description):
