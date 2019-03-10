@@ -3,11 +3,11 @@ Here we discuss some examples in numSOS under bin. We will use the example SOS d
 2. That database had two job ids: 5078835 and 0. This can be determined as follows:
 
     In [8]: src.select(['job_id'],from_ = ['meminfo_E5-2698'],order_by = 'job_id')
-    
+     
     In [9]: dst = src.get_results()
-    
+     
     In [10]: myset = set(dst.array('job_id'))
-    
+     
     In [11]: print(myset)
     set([0.0, 5078835.0])
 
