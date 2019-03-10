@@ -66,7 +66,7 @@ Supports getting command line arguments, including parsing time arguments. Some 
 
 Main uses ArgParse to get the required arguments, which are _path_, _schema_ (if not default value), and optionally times.
 
-     if __name__ == "__main__":
+    if __name__ == "__main__":
       parser = ArgParse(description="Compute memory summary statistics for a job")
       parser.add_argument(
           "--schema", required=False, default='meminfo',
@@ -81,6 +81,7 @@ Main uses ArgParse to get the required arguments, which are _path_, _schema_ (if
 
 
 MemUsed uses the path to create a SOS container, which is used to create a SoSDataSource()
+      
       cont = Sos.Container(args.path)
       src = SosDataSource()
       src.config(cont=cont)
@@ -91,6 +92,7 @@ MemUsed uses the path to create a SOS container, which is used to create a SoSDa
 
 
 One could test these commands in ipython. NOTE: the '/' at the end of the value for the path is necessary:
+    
     In [20]: cont = Sos.Container('/XXX/')
     
     In [21]: src = SosDataSource()
