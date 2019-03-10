@@ -1,7 +1,6 @@
 Some numSOS examples are in the Source under bin:
 
-  
-  #!/usr/bin/env python
+  !/usr/bin/env python
   from __future__ import print_function
   from sosdb import Sos
   from numsos.DataSource import SosDataSource
