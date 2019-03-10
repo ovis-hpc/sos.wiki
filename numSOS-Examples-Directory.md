@@ -1,6 +1,130 @@
-Some numSOS examples are in the Source under bin:
+Here we discuss some examples in numSOS under bin.
 
+First, though, some related/support functions are under numsos:
+## Support functions
+### ArgParse
+Supports getting command line arguments, including parsing time arguments. Some predefined arguments are:
+
+  class ArgParse(object):
+    def __init__(self, description):
+        self.parser = argparse.ArgumentParser(description=description)
+        self.parser.add_argument(
+            "--path", required=True,
+            help="The path to the database.")
+        self.parser.add_argument(
+            "--create", action="store_true",
+            help="Create a new SOS database. " \
+            "The --path parameter specifies the path to the new " \
+            "database.")
+        self.parser.add_argument(
+            "--mode", metavar="FILE-CREATION-MASK", type=int,
+            help="The permissions to assign to SOS database files.")
+        self.parser.add_argument(
+            "--verbose", action="store_true",
+            help="Request verbose query output")
+        self.parser.add_argument(
+            "--monthly", action="store_true",
+            help="Show results in the last 30 days")
+        self.parser.add_argument(
+            "--weekly", action="store_true",
+            help="Show results in the last 7 days")
+        self.parser.add_argument(
+            "--daily", action="store_true",
+            help="Show results in the last 24 hours")
+        self.parser.add_argument(
+            "--today", action="store_true",
+            help="Show today's results (since midnight)")
+        self.parser.add_argument(
+            "--hourly", action="store_true",
+            help="Show results in the last hour")
+        self.parser.add_argument(
+            "--begin",
+            type=valid_date,
+            help="Specify the start time/date for similar jobs. " \
+            "Format is [CC]YY/MM/DD HH:MM or [CC]YY-MM-DD HH:MM")
+        self.parser.add_argument(
+            "--end",
+            type=valid_date,
+            help="Specify the end time/date for similar jobs. ")
+        self.parser.add_argument(
+            "--period",
+            type=period_spec,
+            help="Specify a period for the analysis." \
+            "The format is [count][units] where," \
+            "  count : A number\n" \
+            "  units :\n" \
+            "        s - seconds\n" \
+            "        m - minutes\n" \
+            "        h - hours\n" \
+            "        d - days\n")
+
+ ...
+
+
+Example:
 ## memused
+
+Main uses ArgParse to get the required arguments, which are _path_, _schema_ (if not default value), and optionally times.
+
+     if __name__ == "__main__":
+      parser = ArgParse(description="Compute memory summary statistics for a job")
+      parser.add_argument(
+          "--schema", required=False, default='meminfo',
+          help="The meminfo schema name.")
+      args = parser.parse_args()
+      (start, end) = get_times_from_args(args)
+      where = []
+      if start > 0:
+          where.append([ 'timestamp', Sos.COND_GE, start ])
+      if end > 0:
+          where.append([ 'timestamp', Sos.COND_LE, end ])
+
+
+MemUsed uses the path to create a SOS container, which is used to create a SoSDataSource()
+      cont = Sos.Container(args.path)
+      src = SosDataSource()
+      src.config(cont=cont)
+      src.select([ 'timestamp', 'job_id', 'component_id', 'MemTotal', 'MemFree' ],
+                 from_    = [ args.schema ],
+                 where    = where,
+                 order_by = 'timestamp')
+
+
+One could test these commands in ipython. NOTE: the '/' at the end of the value for the path is necessary:
+    In [20]: cont = Sos.Container('/XXX/')
+    
+    In [21]: src = SosDataSource()
+    
+    In [22]: src.config(cont=cont)
+    
+    In [23]: src.select(['timestamp','component_id','Active','MemFree'],from_ = ['meminfo_E5-2698'], order_by = 'comp_time')
+     
+    In [24]: src.show()
+    meminfo_E5-2698                                                 
+    timestamp       component_id    Active          MemFree         
+    --------------- --------------- --------------- --------------- 
+    (1518803953, 3055)              12           82672       129869024 
+    (1518803954, 2905)              12           82672       129864932 
+    ...
+
+
+MemUsed also assumes the SOS database has a schema called 'job info' with job info:
+
+     class Xfrm(Transform):
+      def get_job_info(self, job_id):
+          src = SosDataSource()
+          src.config(cont=self.source.cont)
+          src.select([ 'job_id', 'job_name', 'job_user' ],
+                     from_    = [ 'jobinfo' ],
+                     where    = [ [ 'job_id', Sos.COND_EQ, job_id ] ],
+                     order_by = 'job_id')
+          res = src.get_results(limit=1)
+          return res.array('job_name')[0], res.array('job_user')[0]
+
+
+
+
+
     #!/usr/bin/env python
     from __future__ import print_function
     from sosdb import Sos
