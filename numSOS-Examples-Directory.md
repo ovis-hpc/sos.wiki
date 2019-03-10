@@ -61,8 +61,8 @@ Supports getting command line arguments, including parsing time arguments. Some 
      ...
 
 
-Example:
-## memused
+## Examples
+### memused
 
 Main uses ArgParse to get the required arguments, which are _path_, _schema_ (if not default value), and optionally times.
 
