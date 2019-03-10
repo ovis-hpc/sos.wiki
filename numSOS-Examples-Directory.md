@@ -130,12 +130,15 @@ Then, the derived class's _mem_stats_ function is called for each job_id.
      xfrm.for_each([ 'job_id' ], xfrm.mem_stats)  
 
 
-The _mem_stats_ function calculates various memory based statistics,
+The _mem_stats_ function calculates various memory based statistics, using the defined functions (e.g., min, mean), some computations (e.g., ratio), and operations using the _Stack_.
 
 MemUsed also assumes the SOS database has a schema called 'job info' with job info:
 
-     class Xfrm(Transform):
-      def get_job_info(self, job_id):
+     job_id = int(values[0])
+     job_name, job_user = self.get_job_info(job_id)
+     
+     # with:
+     def get_job_info(self, job_id):
           src = SosDataSource()
           src.config(cont=self.source.cont)
           src.select([ 'job_id', 'job_name', 'job_user' ],
@@ -144,5 +147,20 @@ MemUsed also assumes the SOS database has a schema called 'job info' with job in
                      order_by = 'job_id')
           res = src.get_results(limit=1)
           return res.array('job_name')[0], res.array('job_user')[0]
+    
+In our test case, we don't have this schema in our database. For the sake of the example you can hardwire some temporary values in for the job info:
 
+     # job_name, job_user = self.get_job_info(job_id) # COMMENT THIS OUT
+     job_name = 'foo'
+     job_user = 'bar'
+
+    
+You can then run the example as follows:
+
+    python mem_used --path='/dir/my-container/' --schema='meminfo_E5-2698'
+    Job ID       Job Name     User         Job Size     Min Used NID Min Used %   Max Used NID Max Used %   Mean %       Std         
+    ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------
+               0 foo          bar                    98           36         1.55          160   3.39796090   1.81018352   0.58637189 
+         5078835 foo          bar                     2           13         1.50           12   1.54239437   1.52214499   0.01864555 
+    ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------ ------------
   
