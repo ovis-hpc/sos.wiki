@@ -2,7 +2,7 @@ Here we discuss some examples in numSOS under bin. We will use the example SOS d
 1. That database had no job_info data (e.g., user name, job name). The examples in this directory assume the existence of such a database. Therefore, we will do some work arounds for this case.
 2. That database had two job ids: 5078835 and 0.
 
-First, though, some related/support functions are under numsos:
+First, we discuss some related/support functions under numsos:
 ## Support functions
 ### ArgParse
 Supports getting command line arguments, including parsing time arguments. Some predefined arguments are in the code as follows:
