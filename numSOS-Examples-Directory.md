@@ -110,6 +110,19 @@ One could test these commands in ipython. NOTE: the '/' at the end of the value 
     ...
 
 
+MemUsed then creates a class, Xfrm, which inherits from Transform, and reads in the values:
+
+    xfrm = Xfrm(src, None, limit=1024 * 1024)  
+    # class Xfrm(Transform)                                                
+    res = xfrm.begin()                                                                         
+    while res:                                                                                 
+        res = xfrm.next()                                                                      
+        if res is not None:                                                                    
+            # concatenate TOP and TOP~1                                                        
+            xfrm.concat()                                                                      
+                                        
+
+
 MemUsed also assumes the SOS database has a schema called 'job info' with job info:
 
      class Xfrm(Transform):
