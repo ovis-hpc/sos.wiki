@@ -13,5 +13,5 @@
 * [numSOS overview](files/Analysis-Overview-20190219.pdf "numSOS overview PDF") - python queries to numSOS data objects. 
 #### Other ####
 * [[Select FAQ|SelectFAQ]]
-* [[Examples Directory|ExamplesDirectory]]
+* [[numSOS Examples Directory|numSOS-Examples-Directory]]
 
