@@ -1,5 +1,6 @@
 Some numSOS examples are in the Source under bin:
 
+## memused
     #!/usr/bin/env python
     from __future__ import print_function
     from sosdb import Sos
