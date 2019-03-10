@@ -5,7 +5,7 @@ First, though, some related/support functions are under numsos:
 ### ArgParse
 Supports getting command line arguments, including parsing time arguments. Some predefined arguments are:
 
-  class ArgParse(object):
+    class ArgParse(object):
     def __init__(self, description):
         self.parser = argparse.ArgumentParser(description=description)
         self.parser.add_argument(
