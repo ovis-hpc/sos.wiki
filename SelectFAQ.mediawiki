@@ -1,5 +1,5 @@
 __TOC__
-== Select and OrderBy ==
+= Select and OrderBy =
 
 Examples of _select_ with _order_by_ are in [[DataSet | DataSet and numpy ndarray]].
 If the order_by keyword is omitted, the 1st attribute in the column list is used. If this attribute is not indexed, the code will generate an exception: 
@@ -83,7 +83,7 @@ If the order_by keyword is omitted, the 1st attribute in the column list is used
 
 
 
-== Select With ColSpec ==
+= Select With ColSpec =
 
 You may need to define your function for use in the ColSpec for formatting:
 
@@ -120,7 +120,7 @@ This produces the following output:
  ------------------------------ --------------- --------------- 
  10 record(s)
 
-== Select with Unique ==
+= Select with Unique =
 
 Set the 'unique' keyword parameter to True to return only the 1st result if the index contains duplicates.
  src.select(['job_id'], from_ = ['meminfo_E5-2698'], order_by = 'job_id', unique = True)
