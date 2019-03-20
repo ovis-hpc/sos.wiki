@@ -1,4 +1,4 @@
-_TOC_
+__TOC__
 == Select and OrderBy ==
 
 Examples of _select_ with _order_by_ are in [[DataSet | DataSet and numpy ndarray]].
