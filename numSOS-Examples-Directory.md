@@ -83,7 +83,7 @@ Supports getting command line arguments, including parsing time arguments. Some 
 
 
 ## Examples
-### memused
+### mem_used
 
 Main uses ArgParse to get the required arguments, which are _path_, _schema_ (if not default value), and optionally times.
 
