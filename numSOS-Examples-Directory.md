@@ -5,7 +5,7 @@ Here we discuss some examples in numSOS under bin. We will use the example SOS d
 This can be determined as follows:
 
 
-    In [8]: src.select(['job_id'],from_ = ['meminfo_E5-2698'],order_by = 'job_id')
+    In [8]: src.select(['job_id'],from_ = ['meminfo_E5-2698'],order_by = 'job_id', unique = True)
     In [9]: dst = src.get_results()
     In [10]: dst.show()
               job_id 
