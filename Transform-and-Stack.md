@@ -177,7 +177,7 @@ Operations that succeed replace the top item. You can duplicate items you want t
     [TOP] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
     [  1] 1000  ['timestamp', 'component_id', 'Active', 'MemFree']
 
-   # A successful query replaces the top item:
+    # A successful query replaces the top item:
     In [93]: t.diff(['Active'], group_name='component_id',keep=['timestamp','component_id','Active'])
     Out[93]: <sosdb.DataSet.DataSet at 0x7f22d6bbd150>
 
