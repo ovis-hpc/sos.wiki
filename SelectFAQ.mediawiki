@@ -124,3 +124,10 @@ This produces the following output:
 
 Set the 'unique' keyword parameter to True to return only the 1st result if the index contains duplicates.
  src.select(['job_id'], from_ = ['meminfo_E5-2698'], order_by = 'job_id', unique = True)
+ dst = src.get_results()
+ dst.show()
+          job_id 
+ ---------------- 
+             0.0 
+       5078835.0 
+ ---------------- 
