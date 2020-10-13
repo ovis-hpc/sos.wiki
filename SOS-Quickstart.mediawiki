@@ -84,7 +84,7 @@ These files can be obtained from a clone of the wiki under the directory: files/
  #
  #
  > more meminfo_E5-2698.map.json
-[
+ [
     { "target" : "timestamp", "source" : { "column" : 0 } },
     { "target" : "component_id", "source" : { "column" : 3 } },
     { "target" : "job_id", "source" : { "column" : 4 } },
@@ -94,7 +94,7 @@ These files can be obtained from a clone of the wiki under the directory: files/
     ...
     { "target" : "DirectMap2M", "source" : { "column" : -1 } },
     { "target" : "DirectMap1G", "source" : { "column" : -1 } }
-] ]
+ ] ]
  #
  #
  >  more meminfo_E5-2698.1000
