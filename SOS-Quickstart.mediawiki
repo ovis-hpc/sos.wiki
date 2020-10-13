@@ -84,17 +84,17 @@ These files can be obtained from a clone of the wiki under the directory: files/
  #
  #
  > more meminfo_E5-2698.map.json
- [
-    { "action" : "assign", "args" : [ "timestamp", 0 ] },
-    { "action" : "assign", "args" : [ "component_id", 3 ] },
-    { "action" : "assign", "args" : [ "job_id", 4 ] },
-    { "action" : "assign", "args" : [ "app_id", 5 ] },
-    { "action" : "assign", "args" : [ "MemTotal", -1 ] },
-    { "action" : "assign", "args" : [ "MemFree", -1 ] },
+[
+    { "target" : "timestamp", "source" : { "column" : 0 } },
+    { "target" : "component_id", "source" : { "column" : 3 } },
+    { "target" : "job_id", "source" : { "column" : 4 } },
+    { "target" : "app_id", "source" : { "column" :  5 } },
+    { "target" : "MemTotal", "source" : { "column" : -1 } },
+    { "target" : "MemFree", "source" : { "column" : -1 } },
     ...
-    { "action" : "assign", "args" : [ "DirectMap2M", -1 ] },
-    { "action" : "assign", "args" : [ "DirectMap1G", -1 ] }
- ]
+    { "target" : "DirectMap2M", "source" : { "column" : -1 } },
+    { "target" : "DirectMap1G", "source" : { "column" : -1 } }
+] ]
  #
  #
  >  more meminfo_E5-2698.1000
