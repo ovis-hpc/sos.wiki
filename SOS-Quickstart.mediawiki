@@ -89,11 +89,11 @@ These files can be obtained from a clone of the wiki under the directory: files/
     { "target" : "component_id", "source" : { "column" : 3 } },
     { "target" : "job_id", "source" : { "column" : 4 } },
     { "target" : "app_id", "source" : { "column" :  5 } },
-    { "target" : "MemTotal", "source" : { "column" : -1 } },
-    { "target" : "MemFree", "source" : { "column" : -1 } },
+    { "target" : "MemTotal", "source" : { "column" : 6 } },
+    { "target" : "MemFree", "source" : { "column" : 7 } },
     ...
-    { "target" : "DirectMap2M", "source" : { "column" : -1 } },
-    { "target" : "DirectMap1G", "source" : { "column" : -1 } }
+    { "target" : "DirectMap2M", "source" : { "column" : 47 } },
+    { "target" : "DirectMap1G", "source" : { "column" : 48 } }
  ] ]
  #
  #
