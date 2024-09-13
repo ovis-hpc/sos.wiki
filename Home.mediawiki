@@ -1,4 +1,7 @@
 __NOTOC__
 == Scalable Object Store (SOS) and NumSOS ==
 
-SOS and NumSOS are in pre-release. Pre-release versions will be releases in the code and will be announced as issues. The latest version announcement should be pinned in the issues.
+The default branch is b2.6. The latest release is v2.6.1.
+
+There are no known database compatibility issues between the latest release and earlier releases. The API should be considered mutable, however, as new options and capabilities are added.
+
